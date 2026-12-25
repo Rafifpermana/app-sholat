@@ -1,69 +1,100 @@
 # Pengingat Sholat
 
-Aplikasi Windows kecil yang menampilkan waktu sholat berikutnya di atas layar, seperti Dynamic Island, dan memutar adzan saat waktunya tiba. Jadwalnya dari Kemenag RI.
+A small Windows app that shows the next prayer time at the top of your screen, in the style of Dynamic Island, and plays the adhan when the time comes. It is made for cities in Indonesia and uses the official Kemenag RI schedule. The app is in English, with Indonesian prayer and city names.
 
-![Empat tampilan: sholat berikutnya, sebentar lagi, adzan, dan jadwal sehari](gambar/pulau.png)
+![Four views: next prayer, starting soon, adhan, and the schedule for the day](assets/island.png)
 
-## Fitur
+## Download and install
 
-- Menampilkan sholat berikutnya dan sisa waktunya
-- Mengingatkan 10 menit sebelumnya, lalu memutar adzan
-- Mencari kota dari lokasi laptop, atau dipilih sendiri dari 517 daerah di Indonesia
-- Tetap jalan tanpa internet, dengan jadwal tersimpan atau hitungan sendiri
-- Tiap sholat bisa diatur: adzan, tanpa suara, atau mati, dengan koreksi sampai 10 menit
-- Bisa disenyapkan 1 jam, 2 jam, atau sampai besok
-- Tampilan kecilnya bersembunyi saat ada aplikasi layar penuh
+1. Download `PengingatSholat-Setup.exe` from the [Releases page](../../releases/latest).
+2. Open the file. It is not digitally signed, so Windows may show a warning. If you trust the file, choose **More info**, then **Run anyway**.
+3. The installer is in Indonesian. Leave **Jalan saat Windows menyala** ticked to start the app with Windows, then click **Lanjut** (Next).
 
-## Yang dibutuhkan
+You need Windows 11, or Windows 10 version 1903 or later. Administrator rights are not needed.
 
-- Windows 11, atau Windows 10 versi 1903 ke atas
-- [.NET SDK 10](https://dotnet.microsoft.com/download)
-- [Inno Setup 7](https://jrsoftware.org/isdl.php), hanya untuk membuat installer
+## Features
 
-## Siapkan suara adzan
+- Shows the next prayer and the time remaining
+- Reminds you 10 minutes before, then plays the adhan
+- Finds your city from your laptop's location, or lets you choose from 517 cities and regencies in Indonesia
+- Works offline with the saved schedule or its own calculation
+- Lets you set each prayer to adhan, silent, or off, and adjust its time by up to 10 minutes
+- Can be muted for 1 hour, 2 hours, or until tomorrow
+- Hides the small view while another app is full screen
 
-Rekaman adzan tidak disertakan di sini. Buat folder `Suara`, lalu isi dengan dua MP3 milikmu sendiri:
+## How to use
 
-| Nama berkas            | Dipakai untuk                    |
-| ---------------------- | -------------------------------- |
-| `Suara/subuh.mp3`      | Subuh                            |
-| `Suara/azan_biasa.mp3` | Dzuhur, Ashar, Maghrib, dan Isya |
+The app has an icon near the clock. Left-click it to see the schedule for the day. Right-click it for the menu:
 
-Tanpa kedua berkas ini aplikasi tetap jalan, tetapi hanya berbunyi pendek. Uji suara akan gagal dan installer tidak bisa dibuat.
+| Menu                  | What it does                                    |
+| --------------------- | ----------------------------------------------- |
+| Today's schedule      | Opens the schedule for the day                  |
+| Test adhan            | Plays the adhan as a test                       |
+| Mute                  | Mutes for 1 hour, 2 hours, or until tomorrow    |
+| Unmute                | Turns the sound back on, shown only while muted |
+| Always show on screen | Shows or hides the small view                   |
+| Settings              | Opens the settings: city, prayers, and volume   |
+| Exit                  | Closes the app                                  |
 
-## Jalankan
+If the app cannot find your city, the settings window opens. Click **Change city** to choose it yourself.
+
+To remove the app, close it with **Exit**, then uninstall it from the Windows Settings.
+
+## Privacy
+
+| Service                                      | What is sent                         | Why                           |
+| -------------------------------------------- | ------------------------------------ | ----------------------------- |
+| [myQuran](https://api.myquran.com)           | City number and month                | To get the Kemenag schedule   |
+| [BigDataCloud](https://www.bigdatacloud.com) | Your position, rounded to about 1 km | To find the name of your city |
+
+Your position is not sent if you turn off **Follow laptop location** in the settings. Settings, schedules, and the log are stored in `%LOCALAPPDATA%\PengingatSholat`, and stay there after you uninstall the app.
+
+## Limitations
+
+- The laptop must be awake. If it wakes up more than 5 minutes after a prayer time, you get a notification with a short sound instead of the adhan.
+- Times the app calculates itself can differ from Kemenag by a few minutes.
+
+## Build from source
+
+You need the [.NET SDK 10](https://dotnet.microsoft.com/download), and [Inno Setup 7](https://jrsoftware.org/isdl.php) if you want to make the installer.
+
+The adhan recordings are in `assets/sounds`. To use your own, replace them with MP3 files of the same names, each 1 to 4.5 minutes long:
+
+| File                            | Used for                         |
+| ------------------------------- | -------------------------------- |
+| `assets/sounds/adhan-subuh.mp3` | Subuh                            |
+| `assets/sounds/adhan.mp3`       | Dzuhur, Ashar, Maghrib, and Isya |
+
+Run the app:
 
 ```bash
 dotnet run
 ```
 
-Ikonnya muncul di dekat jam. Klik kiri untuk melihat jadwal, klik kanan untuk menu dan Pengaturan.
-
-Untuk menjalankan semua uji (panjang tiap MP3 harus 1 sampai 4,5 menit):
+Run the tests:
 
 ```bash
-dotnet test PengingatSholat.Tests
+dotnet test tests
 ```
 
-## Buat installer
+To make the installer, build the app first:
 
 ```bash
 dotnet build -c Release PengingatSholat.csproj
 ```
 
-Buka `installer/PengingatSholat.iss` dengan Inno Setup, lalu tekan **Ctrl+F9**. Hasilnya `installer/Hasil/PengingatSholat-Setup.exe`, dan bisa dipasang tanpa hak administrator.
+Then open `installer/PengingatSholat.iss` in Inno Setup and press **Ctrl+F9**. The result is `installer/Output/PengingatSholat-Setup.exe`.
 
-## Data dan privasi
+### Folders
 
-| Layanan                                      | Yang dikirim                        | Gunanya                  |
-| -------------------------------------------- | ----------------------------------- | ------------------------ |
-| [myQuran](https://api.myquran.com)           | Nomor kota dan bulan                | Mengambil jadwal Kemenag |
-| [BigDataCloud](https://www.bigdatacloud.com) | Posisi yang dibulatkan sekitar 1 km | Mencari nama kota        |
-
-Posisi tidak dikirim kalau "Ikuti lokasi laptop" dimatikan di Pengaturan. Pengaturan, jadwal, dan catatan disimpan di `%LOCALAPPDATA%\PengingatSholat`, dan tetap ada setelah aplikasi dihapus.
-
-## Batasan
-
-- Laptop harus menyala. Kalau baru bangun lebih dari 5 menit setelah waktunya, yang muncul pemberitahuan dengan bunyi pendek, bukan adzan.
-- Jadwal hasil hitungan sendiri bisa meleset beberapa menit dari Kemenag.
-- Installernya belum bertanda tangan digital, jadi Windows mungkin memberi peringatan.
+| Folder         | Contents                                            |
+| -------------- | --------------------------------------------------- |
+| `src/App`      | App startup, tray icon, and log                     |
+| `src/Schedule` | Prayer schedule and the rules for playing the adhan |
+| `src/Location` | City list and location search                       |
+| `src/Settings` | Settings, their window, and starting with Windows   |
+| `src/Island`   | The view at the top of the screen                   |
+| `src/Sound`    | Adhan player                                        |
+| `assets`       | Icon, city list, image, and adhan recordings        |
+| `tests`        | All tests                                           |
+| `installer`    | Installer script                                    |

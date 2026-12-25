@@ -4,9 +4,9 @@
     <TargetFramework>net48</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <LangVersion>latest</LangVersion>
-    <DefaultItemExcludes>$(DefaultItemExcludes);PengingatSholat.Tests/**</DefaultItemExcludes>
-    <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon>Ikon.ico</ApplicationIcon>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <ApplicationManifest>assets\app.manifest</ApplicationManifest>
+    <ApplicationIcon>assets\app.ico</ApplicationIcon>
     <AssemblyTitle>Pengingat Sholat</AssemblyTitle>
     <Version>1.0.0</Version>
   </PropertyGroup>
@@ -27,7 +27,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Suara\*.mp3" CopyToOutputDirectory="PreserveNewest" />
-    <EmbeddedResource Include="Data\kota.txt" />
+    <Compile Include="src\**\*.cs" />
+    <EmbeddedResource Include="assets\cities.txt" LogicalName="cities.txt" />
+    <None
+      Include="assets\sounds\*.mp3"
+      Link="Sounds\%(Filename)%(Extension)"
+      CopyToOutputDirectory="PreserveNewest"
+    />
   </ItemGroup>
 </Project>
