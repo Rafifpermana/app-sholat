@@ -6,7 +6,10 @@ namespace PengingatSholat
 {
     public static class Penentu
     {
-        public static WaktuSholat Berikutnya(DateTimeOffset sekarang, IReadOnlyList<JadwalHari> jadwal)
+        public static WaktuSholat Berikutnya(
+            DateTimeOffset sekarang,
+            IReadOnlyList<JadwalHari> jadwal
+        )
         {
             WaktuSholat terdekat = null;
 
@@ -20,7 +23,12 @@ namespace PengingatSholat
 
                     if (belumMasuk && lebihDekat)
                     {
-                        terdekat = new WaktuSholat { Sholat = sholat, Waktu = waktu };
+                        terdekat = new WaktuSholat
+                        {
+                            Sholat = sholat,
+                            Waktu = waktu,
+                            Perkiraan = hari.Perkiraan,
+                        };
                     }
                 }
             }
@@ -30,29 +38,23 @@ namespace PengingatSholat
 
         public static string TeksSisa(TimeSpan sisa)
         {
-            int semuaMenit = (int)Math.Ceiling(sisa.TotalMinutes);
-            int jam = semuaMenit / 60;
-            int menit = semuaMenit % 60;
-
-            if (jam == 0)
-            {
-                return menit + " menit lagi";
-            }
-
-            if (menit == 0)
-            {
-                return jam + " jam lagi";
-            }
-
-            return jam + " jam " + menit + " menit lagi";
+            return Lama(sisa) + " lagi";
         }
 
-                public static string TeksTray(WaktuSholat berikutnya, DateTimeOffset sekarang)
+        public static string TeksPulau(WaktuSholat berikutnya, DateTimeOffset sekarang)
+        {
+            TimeSpan sisa = berikutnya.Waktu - sekarang;
+
+            return berikutnya.Perkiraan ? "Perkiraan " + Lama(sisa) : TeksSisa(sisa);
+        }
+
+        public static string TeksTray(WaktuSholat berikutnya, DateTimeOffset sekarang)
         {
             string jam = berikutnya.Waktu.ToString("HH:mm", CultureInfo.InvariantCulture);
             string sisa = TeksSisa(berikutnya.Waktu - sekarang);
+            string tanda = berikutnya.Perkiraan ? " (perkiraan)" : "";
 
-            return berikutnya.Sholat + " " + jam + " - " + sisa;
+            return berikutnya.Sholat + " " + jam + " - " + sisa + tanda;
         }
 
         public static TimeSpan JedaKeMenitBerikutnya(DateTimeOffset sekarang)
@@ -62,7 +64,11 @@ namespace PengingatSholat
             return TimeSpan.FromSeconds(60 - sudahLewat);
         }
 
-                public static bool PerluMuat(DateTimeOffset sekarang, DateTimeOffset terakhirMuat, IReadOnlyList<JadwalHari> jadwal)
+        public static bool PerluMuat(
+            DateTimeOffset sekarang,
+            DateTimeOffset terakhirMuat,
+            IReadOnlyList<JadwalHari> jadwal
+        )
         {
             DateTimeOffset besok = sekarang.AddDays(1);
             bool adaBesok = false;
@@ -75,10 +81,29 @@ namespace PengingatSholat
                 }
             }
 
-            TimeSpan jeda = adaBesok ? TimeSpan.FromHours(1) : TimeSpan.FromMinutes(5);
+            TimeSpan jeda = adaBesok ? TimeSpan.FromHours(1) : TimeSpan.FromSeconds(50);
             TimeSpan sejakMuat = (sekarang - terakhirMuat).Duration();
 
             return sejakMuat >= jeda;
+        }
+
+        private static string Lama(TimeSpan sisa)
+        {
+            int semuaMenit = (int)Math.Ceiling(sisa.TotalMinutes);
+            int jam = semuaMenit / 60;
+            int menit = semuaMenit % 60;
+
+            if (jam == 0)
+            {
+                return menit + " menit";
+            }
+
+            if (menit == 0)
+            {
+                return jam + " jam";
+            }
+
+            return jam + " jam " + menit + " menit";
         }
     }
 }

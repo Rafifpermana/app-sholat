@@ -15,6 +15,7 @@ namespace PengingatSholat
     {
         public Sholat Sholat { get; set; }
         public DateTimeOffset Waktu { get; set; }
+        public bool Perkiraan { get; set; }
     }
 
     public class JadwalHari

@@ -1,26 +1,38 @@
 using System;
 using System.Collections.Generic;
+using System.Net.NetworkInformation;
+using System.Threading;
 using System.Windows.Forms;
+using Timer = System.Windows.Forms.Timer;
 
 namespace PengingatSholat
 {
     public class Aplikasi : ApplicationContext
     {
         private const string IdKota = "1301"; // Kota Jakarta
+        private const double Lintang = -6.2;
+        private const double Bujur = 106.8167;
         private static readonly TimeSpan Zona = TimeSpan.FromHours(7);
 
         private readonly SumberKemenag sumber = new SumberKemenag();
         private readonly PulauForm pulau = new PulauForm();
         private readonly IkonTray tray = new IkonTray();
         private readonly Timer timer = new Timer();
+        private readonly Timer jedaJaringan = new Timer { Interval = 2000 };
+        private readonly SynchronizationContext layar;
 
         private List<JadwalHari> jadwal = new List<JadwalHari>();
         private DateTimeOffset terakhirMuat = DateTimeOffset.MinValue;
+        private bool sedangMuat;
 
         public Aplikasi()
         {
             tray.KeluarDiklik += SaatKeluar;
             timer.Tick += SaatMenitBerganti;
+            jedaJaringan.Tick += SaatJaringanSiap;
+
+            layar = SynchronizationContext.Current;
+            NetworkChange.NetworkAddressChanged += SaatJaringanBerubah;
 
             Perbarui();
         }
@@ -29,24 +41,18 @@ namespace PengingatSholat
         {
             DateTimeOffset sekarang = DateTimeOffset.Now;
 
-            if (Penentu.PerluMuat(sekarang, terakhirMuat, jadwal))
+            if (!sedangMuat && Penentu.PerluMuat(sekarang, terakhirMuat, jadwal))
             {
                 MuatJadwal(sekarang);
             }
 
-            WaktuSholat berikutnya = Penentu.Berikutnya(sekarang, jadwal);
+            DateTime hariIni = sekarang.ToOffset(Zona).Date;
+            List<JadwalHari> lengkap = HitungLokal.Lengkapi(jadwal, hariIni, Lintang, Bujur, Zona);
+            WaktuSholat berikutnya = Penentu.Berikutnya(sekarang, lengkap);
 
-            if (berikutnya == null)
-            {
-                pulau.Hide();
-                tray.Atur(Sholat.Subuh, "Menunggu jadwal dari internet");
-            }
-            else
-            {
-                pulau.TampilkanKecil(berikutnya.Sholat, Penentu.TeksSisa(berikutnya.Waktu - sekarang));
-                pulau.Show();
-                tray.Atur(berikutnya.Sholat, Penentu.TeksTray(berikutnya, sekarang));
-            }
+            pulau.TampilkanKecil(berikutnya.Sholat, Penentu.TeksPulau(berikutnya, sekarang));
+            pulau.Show();
+            tray.Atur(berikutnya.Sholat, Penentu.TeksTray(berikutnya, sekarang));
 
             timer.Interval = (int)Penentu.JedaKeMenitBerikutnya(sekarang).TotalMilliseconds + 50;
             timer.Start();
@@ -54,9 +60,11 @@ namespace PengingatSholat
 
         private async void MuatJadwal(DateTimeOffset sekarang)
         {
+            sedangMuat = true;
             terakhirMuat = sekarang;
             DateTime hariIni = sekarang.ToOffset(Zona).Date;
             List<JadwalHari> baru = await sumber.AmbilAsync(IdKota, Zona, hariIni);
+            sedangMuat = false;
 
             if (baru.Count > 0)
             {
@@ -70,6 +78,24 @@ namespace PengingatSholat
             Perbarui();
         }
 
+        private void SaatJaringanBerubah(object sender, EventArgs e)
+        {
+            layar.Post(_ => MulaiJedaJaringan(), null);
+        }
+
+        private void MulaiJedaJaringan()
+        {
+            jedaJaringan.Stop();
+            jedaJaringan.Start();
+        }
+
+        private void SaatJaringanSiap(object sender, EventArgs e)
+        {
+            jedaJaringan.Stop();
+            terakhirMuat = DateTimeOffset.MinValue;
+            Perbarui();
+        }
+
         private void SaatKeluar(object sender, EventArgs e)
         {
             ExitThread();
@@ -79,6 +105,8 @@ namespace PengingatSholat
         {
             if (disposing)
             {
+                NetworkChange.NetworkAddressChanged -= SaatJaringanBerubah;
+                jedaJaringan.Dispose();
                 timer.Dispose();
                 tray.Dispose();
                 pulau.Dispose();

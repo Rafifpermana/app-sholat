@@ -10,7 +10,7 @@ namespace PengingatSholat.Tests
         private static readonly List<JadwalHari> Jadwal = new List<JadwalHari>
         {
             Hari(25, "04:15", "05:35", "11:56", "15:22", "18:10", "19:26"),
-            Hari(26, "04:16", "05:35", "11:57", "15:23", "18:11", "19:26")
+            Hari(26, "04:16", "05:35", "11:57", "15:23", "18:11", "19:26"),
         };
 
         [Fact]
@@ -42,7 +42,15 @@ namespace PengingatSholat.Tests
         [Fact]
         public void ZonaLaptopSalah_SisaWaktuTetapBenar()
         {
-            DateTimeOffset jamWita = new DateTimeOffset(2026, 12, 25, 17, 50, 0, TimeSpan.FromHours(8));
+            DateTimeOffset jamWita = new DateTimeOffset(
+                2026,
+                12,
+                25,
+                17,
+                50,
+                0,
+                TimeSpan.FromHours(8)
+            );
 
             WaktuSholat hasil = Penentu.Berikutnya(jamWita, Jadwal);
 
@@ -73,7 +81,11 @@ namespace PengingatSholat.Tests
 
             try
             {
-                WaktuSholat maghrib = new WaktuSholat { Sholat = Sholat.Maghrib, Waktu = Jam(25, 18, 10) };
+                WaktuSholat maghrib = new WaktuSholat
+                {
+                    Sholat = Sholat.Maghrib,
+                    Waktu = Jam(25, 18, 10),
+                };
 
                 string hasil = Penentu.TeksTray(maghrib, Jam(25, 16, 50));
 
@@ -103,17 +115,23 @@ namespace PengingatSholat.Tests
         {
             DateTimeOffset sekarang = Jam(25, 12, 0);
 
-            Assert.Equal(harapan, Penentu.PerluMuat(sekarang, sekarang.AddMinutes(-menitSejakMuat), Jadwal));
+            Assert.Equal(
+                harapan,
+                Penentu.PerluMuat(sekarang, sekarang.AddMinutes(-menitSejakMuat), Jadwal)
+            );
         }
 
         [Theory]
-        [InlineData(1, false)]
-        [InlineData(6, true)]
-        public void PerluMuat_BesokBelumAda_TiapLimaMenit(int menitSejakMuat, bool harapan)
+        [InlineData(20, false)]
+        [InlineData(59, true)]
+        public void PerluMuat_BesokBelumAda_TiapSemenit(int detikSejakMuat, bool harapan)
         {
             DateTimeOffset sekarang = Jam(26, 12, 0);
 
-            Assert.Equal(harapan, Penentu.PerluMuat(sekarang, sekarang.AddMinutes(-menitSejakMuat), Jadwal));
+            Assert.Equal(
+                harapan,
+                Penentu.PerluMuat(sekarang, sekarang.AddSeconds(-detikSejakMuat), Jadwal)
+            );
         }
 
         private static DateTimeOffset Jam(int tanggal, int jam, int menit)
@@ -121,8 +139,15 @@ namespace PengingatSholat.Tests
             return new DateTimeOffset(2026, 12, tanggal, jam, menit, 0, TimeSpan.FromHours(7));
         }
 
-        private static JadwalHari Hari(int tanggal, string subuh, string terbit,
-            string dzuhur, string ashar, string maghrib, string isya)
+        private static JadwalHari Hari(
+            int tanggal,
+            string subuh,
+            string terbit,
+            string dzuhur,
+            string ashar,
+            string maghrib,
+            string isya
+        )
         {
             return new JadwalHari
             {
@@ -133,7 +158,7 @@ namespace PengingatSholat.Tests
                 Dzuhur = TimeSpan.Parse(dzuhur),
                 Ashar = TimeSpan.Parse(ashar),
                 Maghrib = TimeSpan.Parse(maghrib),
-                Isya = TimeSpan.Parse(isya)
+                Isya = TimeSpan.Parse(isya),
             };
         }
     }

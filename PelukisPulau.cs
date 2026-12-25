@@ -33,15 +33,21 @@ namespace PengingatSholat
                     kanan.LineAlignment = StringAlignment.Center;
                     kanan.Alignment = StringAlignment.Far;
 
-                    g.DrawString(sholat.ToString(), tebal, Brushes.White, new RectangleF(41, 0, 90, 38), kiri);
-                    g.DrawString(sisa, biasa, abu, new RectangleF(110, 0, 162, 38), kanan);
+                    g.DrawString(
+                        sholat.ToString(),
+                        tebal,
+                        Brushes.White,
+                        new RectangleF(41, 0, 90, 38),
+                        kiri
+                    );
+                    g.DrawString(sisa, biasa, abu, new RectangleF(100, 0, 172, 38), kanan);
                 }
             }
 
             return gambar;
         }
 
-                public static Bitmap UntukTray(Sholat sholat, int ukuran)
+        public static Bitmap UntukTray(Sholat sholat, int ukuran)
         {
             Bitmap gambar = new Bitmap(ukuran, ukuran, PixelFormat.Format32bppArgb);
 
@@ -61,11 +67,16 @@ namespace PengingatSholat
         {
             switch (sholat)
             {
-                case Sholat.Subuh: return Color.FromArgb(143, 180, 255);
-                case Sholat.Dzuhur: return Color.FromArgb(255, 223, 107);
-                case Sholat.Ashar: return Color.FromArgb(255, 180, 92);
-                case Sholat.Maghrib: return Color.FromArgb(255, 141, 120);
-                default: return Color.FromArgb(186, 169, 255);
+                case Sholat.Subuh:
+                    return Color.FromArgb(143, 180, 255);
+                case Sholat.Dzuhur:
+                    return Color.FromArgb(255, 223, 107);
+                case Sholat.Ashar:
+                    return Color.FromArgb(255, 180, 92);
+                case Sholat.Maghrib:
+                    return Color.FromArgb(255, 141, 120);
+                default:
+                    return Color.FromArgb(186, 169, 255);
             }
         }
 
