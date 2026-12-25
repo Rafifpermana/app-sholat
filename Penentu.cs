@@ -28,6 +28,7 @@ namespace PengingatSholat
                             Sholat = sholat,
                             Waktu = waktu,
                             Perkiraan = hari.Perkiraan,
+                            Hari = hari,
                         };
                     }
                 }
@@ -55,6 +56,15 @@ namespace PengingatSholat
             string tanda = berikutnya.Perkiraan ? " (perkiraan)" : "";
 
             return berikutnya.Sholat + " " + jam + " - " + sisa + tanda;
+        }
+
+        public static string TeksTanggal(JadwalHari hari, DateTimeOffset sekarang)
+        {
+            CultureInfo indonesia = CultureInfo.GetCultureInfo("id-ID");
+            bool hariIni = hari.Tanggal.Date == sekarang.ToOffset(hari.Zona).Date;
+            string depan = hariIni ? hari.Tanggal.ToString("dddd", indonesia) : "Besok";
+
+            return depan + ", " + hari.Tanggal.ToString("d MMMM", indonesia);
         }
 
         public static TimeSpan JedaKeMenitBerikutnya(DateTimeOffset sekarang)

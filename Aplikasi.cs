@@ -9,7 +9,8 @@ namespace PengingatSholat
 {
     public class Aplikasi : ApplicationContext
     {
-        private const string IdKota = "1301"; // Kota Jakarta
+        private const string Kota = "Jakarta";
+        private const string IdKota = "1301";
         private const double Lintang = -6.2;
         private const double Bujur = 106.8167;
         private static readonly TimeSpan Zona = TimeSpan.FromHours(7);
@@ -24,10 +25,13 @@ namespace PengingatSholat
         private List<JadwalHari> jadwal = new List<JadwalHari>();
         private DateTimeOffset terakhirMuat = DateTimeOffset.MinValue;
         private bool sedangMuat;
+        private Bentuk bentuk = Bentuk.Kecil;
 
         public Aplikasi()
         {
             tray.KeluarDiklik += SaatKeluar;
+            tray.Diklik += SaatTrayDiklik;
+            pulau.TombolDiklik += SaatTombolDiklik;
             timer.Tick += SaatMenitBerganti;
             jedaJaringan.Tick += SaatJaringanSiap;
 
@@ -50,7 +54,15 @@ namespace PengingatSholat
             List<JadwalHari> lengkap = HitungLokal.Lengkapi(jadwal, hariIni, Lintang, Bujur, Zona);
             WaktuSholat berikutnya = Penentu.Berikutnya(sekarang, lengkap);
 
-            pulau.TampilkanKecil(berikutnya.Sholat, Penentu.TeksPulau(berikutnya, sekarang));
+            pulau.Ganti(
+                new IsiPulau
+                {
+                    Bentuk = bentuk,
+                    Berikutnya = berikutnya,
+                    Sekarang = sekarang,
+                    Kota = Kota,
+                }
+            );
             pulau.Show();
             tray.Atur(berikutnya.Sholat, Penentu.TeksTray(berikutnya, sekarang));
 
@@ -71,6 +83,22 @@ namespace PengingatSholat
                 jadwal = baru;
                 Perbarui();
             }
+        }
+
+        private void Pindah(Bentuk baru)
+        {
+            bentuk = baru;
+            Perbarui();
+        }
+
+        private void SaatTombolDiklik(object sender, Tombol tombol)
+        {
+            Pindah(tombol == Tombol.Buka ? Bentuk.Jadwal : Bentuk.Kecil);
+        }
+
+        private void SaatTrayDiklik(object sender, EventArgs e)
+        {
+            Pindah(bentuk == Bentuk.Jadwal ? Bentuk.Kecil : Bentuk.Jadwal);
         }
 
         private void SaatMenitBerganti(object sender, EventArgs e)

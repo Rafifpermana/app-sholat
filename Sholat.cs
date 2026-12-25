@@ -8,13 +8,14 @@ namespace PengingatSholat
         Dzuhur,
         Ashar,
         Maghrib,
-        Isya
+        Isya,
     }
 
     public class WaktuSholat
     {
         public Sholat Sholat { get; set; }
         public DateTimeOffset Waktu { get; set; }
+        public JadwalHari Hari { get; set; }
         public bool Perkiraan { get; set; }
     }
 
@@ -34,19 +35,31 @@ namespace PengingatSholat
         public DateTimeOffset Waktu(Sholat sholat)
         {
             TimeSpan jam = Jam(sholat);
-            return new DateTimeOffset(Tanggal.Year, Tanggal.Month, Tanggal.Day,
-                jam.Hours, jam.Minutes, 0, Zona);
+            return new DateTimeOffset(
+                Tanggal.Year,
+                Tanggal.Month,
+                Tanggal.Day,
+                jam.Hours,
+                jam.Minutes,
+                0,
+                Zona
+            );
         }
 
         private TimeSpan Jam(Sholat sholat)
         {
             switch (sholat)
             {
-                case Sholat.Subuh: return Subuh;
-                case Sholat.Dzuhur: return Dzuhur;
-                case Sholat.Ashar: return Ashar;
-                case Sholat.Maghrib: return Maghrib;
-                default: return Isya;
+                case Sholat.Subuh:
+                    return Subuh;
+                case Sholat.Dzuhur:
+                    return Dzuhur;
+                case Sholat.Ashar:
+                    return Ashar;
+                case Sholat.Maghrib:
+                    return Maghrib;
+                default:
+                    return Isya;
             }
         }
     }

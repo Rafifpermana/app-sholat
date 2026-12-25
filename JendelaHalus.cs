@@ -15,7 +15,15 @@ namespace PengingatSholat
             return GetDpiForWindow(jendela.Handle) / 96f;
         }
 
-        public static void Tampilkan(Form jendela, Bitmap gambar)
+        // Mengikuti pilihan "Efek animasi" di Pengaturan Windows
+        public static bool AnimasiMenyala()
+        {
+            bool menyala = true;
+            SystemParametersInfo(0x1042, 0, ref menyala, 0);
+            return menyala;
+        }
+
+        public static void Tampilkan(Form jendela, Bitmap gambar, Point tempat)
         {
             IntPtr layar = GetDC(IntPtr.Zero);
             IntPtr kanvas = CreateCompatibleDC(layar);
@@ -24,13 +32,22 @@ namespace PengingatSholat
 
             try
             {
-                Titik posisi = new Titik { X = jendela.Left, Y = jendela.Top };
+                Titik posisi = new Titik { X = tempat.X, Y = tempat.Y };
                 Titik awal = new Titik { X = 0, Y = 0 };
                 Ukuran ukuran = new Ukuran { Lebar = gambar.Width, Tinggi = gambar.Height };
                 Campuran campuran = new Campuran { Kepekatan = 255, Format = 1 };
 
-                UpdateLayeredWindow(jendela.Handle, layar, ref posisi, ref ukuran,
-                    kanvas, ref awal, 0, ref campuran, 2);
+                UpdateLayeredWindow(
+                    jendela.Handle,
+                    layar,
+                    ref posisi,
+                    ref ukuran,
+                    kanvas,
+                    ref awal,
+                    0,
+                    ref campuran,
+                    2
+                );
             }
             finally
             {
@@ -68,15 +85,31 @@ namespace PengingatSholat
         private static extern uint GetDpiForWindow(IntPtr jendela);
 
         [DllImport("user32.dll")]
+        private static extern bool SystemParametersInfo(
+            int perintah,
+            int nilai,
+            ref bool hasil,
+            int cara
+        );
+
+        [DllImport("user32.dll")]
         private static extern IntPtr GetDC(IntPtr jendela);
 
         [DllImport("user32.dll")]
         private static extern int ReleaseDC(IntPtr jendela, IntPtr dc);
 
         [DllImport("user32.dll", SetLastError = true)]
-        private static extern bool UpdateLayeredWindow(IntPtr jendela, IntPtr dcLayar,
-            ref Titik posisi, ref Ukuran ukuran, IntPtr dcGambar, ref Titik awal,
-            int warna, ref Campuran campuran, int cara);
+        private static extern bool UpdateLayeredWindow(
+            IntPtr jendela,
+            IntPtr dcLayar,
+            ref Titik posisi,
+            ref Ukuran ukuran,
+            IntPtr dcGambar,
+            ref Titik awal,
+            int warna,
+            ref Campuran campuran,
+            int cara
+        );
 
         [DllImport("gdi32.dll")]
         private static extern IntPtr CreateCompatibleDC(IntPtr dc);

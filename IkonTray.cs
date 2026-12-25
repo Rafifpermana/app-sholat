@@ -12,11 +12,13 @@ namespace PengingatSholat
         private Sholat? terpasang;
 
         public event EventHandler KeluarDiklik;
+        public event EventHandler Diklik;
 
         public IkonTray()
         {
             menu.Items.Add("Keluar", null, SaatKeluarDiklik);
             ikon.ContextMenuStrip = menu;
+            ikon.MouseClick += SaatIkonDiklik;
         }
 
         public void Atur(Sholat sholat, string teks)
@@ -39,6 +41,14 @@ namespace PengingatSholat
             menu.Dispose();
         }
 
+        private void SaatIkonDiklik(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                Diklik?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
         private void SaatKeluarDiklik(object sender, EventArgs e)
         {
             KeluarDiklik?.Invoke(this, EventArgs.Empty);
@@ -48,7 +58,12 @@ namespace PengingatSholat
         {
             Icon lama = ikon.Icon;
 
-            using (Bitmap gambar = PelukisPulau.UntukTray(sholat, SystemInformation.SmallIconSize.Width))
+            using (
+                Bitmap gambar = PelukisPulau.UntukTray(
+                    sholat,
+                    SystemInformation.SmallIconSize.Width
+                )
+            )
             {
                 IntPtr pegangan = gambar.GetHicon();
 
