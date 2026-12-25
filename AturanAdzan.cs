@@ -21,6 +21,7 @@ namespace PengingatSholat
     {
         private static readonly TimeSpan JarakSegera = TimeSpan.FromMinutes(10);
         private static readonly TimeSpan BatasTelat = TimeSpan.FromMinutes(5);
+        private static readonly TimeSpan LamaAdzan = TimeSpan.FromMinutes(10);
         private static readonly TimeSpan MasihSama = TimeSpan.FromMinutes(30);
 
         public static Keputusan Putuskan(
@@ -86,7 +87,7 @@ namespace PengingatSholat
                 case Bentuk.Jadwal:
                     return true;
                 case Bentuk.Adzan:
-                    return (sekarang - sorotan.Waktu).Duration() < BatasTelat;
+                    return (sekarang - sorotan.Waktu).Duration() < LamaAdzan;
                 case Bentuk.Terlewat:
                     return baru.Bentuk != Bentuk.Segera && MasihWaktunya(sorotan, sekarang);
                 default:

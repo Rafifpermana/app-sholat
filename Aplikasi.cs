@@ -14,14 +14,17 @@ namespace PengingatSholat
         private const string IdKota = "1301";
         private const double Lintang = -6.2;
         private const double Bujur = 106.8167;
+        private const int Volume = 80;
         private static readonly TimeSpan Zona = TimeSpan.FromHours(7);
 
         private readonly SumberKemenag sumber = new SumberKemenag();
         private readonly Riwayat riwayat = new Riwayat();
         private readonly PulauForm pulau = new PulauForm();
         private readonly IkonTray tray = new IkonTray();
+        private readonly PemutarAdzan pemutar = new PemutarAdzan();
         private readonly Timer timer = new Timer();
         private readonly Timer jedaJaringan = new Timer { Interval = 2000 };
+        private readonly Timer jedaTutup = new Timer { Interval = 10000 };
         private readonly SynchronizationContext layar;
 
         private List<JadwalHari> jadwal = new List<JadwalHari>();
@@ -37,7 +40,9 @@ namespace PengingatSholat
             tray.Diklik += SaatTrayDiklik;
             tray.TesAdzanDiklik += SaatTesAdzan;
             pulau.TombolDiklik += SaatTombolDiklik;
+            pemutar.Selesai += SaatSuaraSelesai;
             timer.Tick += SaatPerluCek;
+            jedaTutup.Tick += SaatJedaTutup;
             jedaJaringan.Tick += SaatJaringanSiap;
 
             layar = SynchronizationContext.Current;
@@ -105,8 +110,28 @@ namespace PengingatSholat
 
             if (!AturanAdzan.Bertahan(bentuk, sorotan, baru, sekarang))
             {
-                bentuk = baru.Bentuk;
-                sorotan = baru.Sholat;
+                AturBentuk(baru.Bentuk, baru.Sholat);
+            }
+
+            if (baru.Bunyi == Bunyi.Adzan)
+            {
+                pemutar.Putar(baru.Sholat.Sholat, Volume);
+            }
+            else if (baru.Bunyi == Bunyi.Pendek)
+            {
+                pemutar.BunyiPendek();
+            }
+        }
+
+        private void AturBentuk(Bentuk baru, WaktuSholat sholat)
+        {
+            bentuk = baru;
+            sorotan = sholat;
+            jedaTutup.Stop();
+
+            if (baru != Bentuk.Adzan)
+            {
+                pemutar.Hentikan();
             }
         }
 
@@ -127,14 +152,28 @@ namespace PengingatSholat
 
         private void Pindah(Bentuk baru)
         {
-            bentuk = baru;
+            AturBentuk(baru, sorotan);
             Perbarui();
         }
 
         private void SaatTesAdzan(object sender, EventArgs e)
         {
-            sorotan = new WaktuSholat { Sholat = Sholat.Maghrib, Waktu = DateTimeOffset.Now };
-            Pindah(Bentuk.Adzan);
+            AturBentuk(
+                Bentuk.Adzan,
+                new WaktuSholat { Sholat = Sholat.Maghrib, Waktu = DateTimeOffset.Now }
+            );
+            pemutar.Putar(Sholat.Maghrib, Volume);
+            Perbarui();
+        }
+
+        private void SaatSuaraSelesai(object sender, EventArgs e)
+        {
+            jedaTutup.Start();
+        }
+
+        private void SaatJedaTutup(object sender, EventArgs e)
+        {
+            Pindah(Bentuk.Kecil);
         }
 
         private void SaatTombolDiklik(object sender, Tombol tombol)
@@ -144,7 +183,8 @@ namespace PengingatSholat
 
         private void SaatTrayDiklik(object sender, EventArgs e)
         {
-            Pindah(bentuk == Bentuk.Jadwal ? Bentuk.Kecil : Bentuk.Jadwal);
+            bool sedangBesar = bentuk == Bentuk.Jadwal || bentuk == Bentuk.Adzan;
+            Pindah(sedangBesar ? Bentuk.Kecil : Bentuk.Jadwal);
         }
 
         private void SaatPerluCek(object sender, EventArgs e)
@@ -184,6 +224,8 @@ namespace PengingatSholat
                 SystemEvents.SessionSwitch -= SaatPerluCek;
                 SystemEvents.TimeChanged -= SaatPerluCek;
                 jedaJaringan.Dispose();
+                jedaTutup.Dispose();
+                pemutar.Dispose();
                 timer.Dispose();
                 tray.Dispose();
                 pulau.Dispose();
