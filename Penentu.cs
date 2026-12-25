@@ -61,5 +61,24 @@ namespace PengingatSholat
 
             return TimeSpan.FromSeconds(60 - sudahLewat);
         }
+
+                public static bool PerluMuat(DateTimeOffset sekarang, DateTimeOffset terakhirMuat, IReadOnlyList<JadwalHari> jadwal)
+        {
+            DateTimeOffset besok = sekarang.AddDays(1);
+            bool adaBesok = false;
+
+            foreach (JadwalHari hari in jadwal)
+            {
+                if (hari.Tanggal.Date == besok.ToOffset(hari.Zona).Date)
+                {
+                    adaBesok = true;
+                }
+            }
+
+            TimeSpan jeda = adaBesok ? TimeSpan.FromHours(1) : TimeSpan.FromMinutes(5);
+            TimeSpan sejakMuat = (sekarang - terakhirMuat).Duration();
+
+            return sejakMuat >= jeda;
+        }
     }
 }

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using Xunit;
 using System.Globalization;
+using Xunit;
 
 namespace PengingatSholat.Tests
 {
@@ -65,9 +65,7 @@ namespace PengingatSholat.Tests
             Assert.Equal(harapan, Penentu.TeksSisa(TimeSpan.FromSeconds(detik)));
         }
 
-        private static DateTimeOffset Jam(int tanggal, int jam, int menit)
-        {
-                    [Fact]
+        [Fact]
         public void TeksTray_JamnyaSelaluPakaiTitikDua()
         {
             CultureInfo semula = CultureInfo.CurrentCulture;
@@ -96,6 +94,30 @@ namespace PengingatSholat.Tests
 
             Assert.Equal(TimeSpan.FromSeconds(harapan), Penentu.JedaKeMenitBerikutnya(sekarang));
         }
+
+        [Theory]
+        [InlineData(1, false)]
+        [InlineData(61, true)]
+        [InlineData(-120, true)]
+        public void PerluMuat_JadwalLengkap_TiapSejam(int menitSejakMuat, bool harapan)
+        {
+            DateTimeOffset sekarang = Jam(25, 12, 0);
+
+            Assert.Equal(harapan, Penentu.PerluMuat(sekarang, sekarang.AddMinutes(-menitSejakMuat), Jadwal));
+        }
+
+        [Theory]
+        [InlineData(1, false)]
+        [InlineData(6, true)]
+        public void PerluMuat_BesokBelumAda_TiapLimaMenit(int menitSejakMuat, bool harapan)
+        {
+            DateTimeOffset sekarang = Jam(26, 12, 0);
+
+            Assert.Equal(harapan, Penentu.PerluMuat(sekarang, sekarang.AddMinutes(-menitSejakMuat), Jadwal));
+        }
+
+        private static DateTimeOffset Jam(int tanggal, int jam, int menit)
+        {
             return new DateTimeOffset(2026, 12, tanggal, jam, menit, 0, TimeSpan.FromHours(7));
         }
 

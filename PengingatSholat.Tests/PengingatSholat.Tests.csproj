@@ -17,4 +17,8 @@
     <ProjectReference Include="..\PengingatSholat.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Contoh\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
