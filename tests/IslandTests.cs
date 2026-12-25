@@ -69,9 +69,9 @@ namespace PengingatSholat.Tests
         }
 
         [Theory]
-        [InlineData(16, "Jumat, 25 Desember")]
-        [InlineData(20, "Besok, 26 Desember")]
-        public void DateText_InIndonesian(int hour, string expected)
+        [InlineData(16, "Friday, 25 December")]
+        [InlineData(20, "Tomorrow, 26 December")]
+        public void DateText_DayOrTomorrow(int hour, string expected)
         {
             DaySchedule day = hour < 19 ? Friday : Saturday;
 

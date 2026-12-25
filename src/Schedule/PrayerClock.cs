@@ -36,34 +36,32 @@ namespace PengingatSholat
 
         public static string RemainingText(TimeSpan remaining)
         {
-            return DurationText(remaining) + " lagi";
+            return DurationText(remaining) + " left";
         }
 
         public static string IslandText(PrayerTime next, DateTimeOffset now)
         {
             TimeSpan remaining = next.Time - now;
 
-            return next.IsEstimate
-                ? "Perkiraan " + DurationText(remaining)
-                : RemainingText(remaining);
+            return (next.IsEstimate ? "About " : "") + RemainingText(remaining);
         }
 
         public static string TrayText(PrayerTime next, DateTimeOffset now)
         {
             string time = next.Time.ToString("HH:mm", CultureInfo.InvariantCulture);
             string remaining = RemainingText(next.Time - now);
-            string suffix = next.IsEstimate ? " (perkiraan)" : "";
+            string suffix = next.IsEstimate ? " (estimate)" : "";
 
             return next.Prayer + " " + time + " - " + remaining + suffix;
         }
 
         public static string DateText(DaySchedule day, DateTimeOffset now)
         {
-            CultureInfo indonesian = CultureInfo.GetCultureInfo("id-ID");
+            CultureInfo english = CultureInfo.InvariantCulture;
             bool isToday = day.Date.Date == now.ToOffset(day.UtcOffset).Date;
-            string prefix = isToday ? day.Date.ToString("dddd", indonesian) : "Besok";
+            string prefix = isToday ? day.Date.ToString("dddd", english) : "Tomorrow";
 
-            return prefix + ", " + day.Date.ToString("d MMMM", indonesian);
+            return prefix + ", " + day.Date.ToString("d MMMM", english);
         }
 
         public static TimeSpan DelayToNextMinute(DateTimeOffset now)
@@ -115,11 +113,7 @@ namespace PengingatSholat
             string time = missed.Time.ToString("HH:mm", CultureInfo.InvariantCulture);
             double wholeMinutes = Math.Floor((now - missed.Time).TotalMinutes);
 
-            return "Sejak "
-                + time
-                + ", "
-                + DurationText(TimeSpan.FromMinutes(wholeMinutes))
-                + " lalu";
+            return "At " + time + ", " + DurationText(TimeSpan.FromMinutes(wholeMinutes)) + " ago";
         }
 
         public static string MuteText(DateTimeOffset until)
@@ -127,7 +121,7 @@ namespace PengingatSholat
             bool isMidnight = until.TimeOfDay == TimeSpan.Zero;
             string time = until.ToString("HH:mm", CultureInfo.InvariantCulture);
 
-            return "Senyap sampai " + (isMidnight ? "besok" : time);
+            return "Muted until " + (isMidnight ? "tomorrow" : time);
         }
 
         // Tulisan di catatan.log
@@ -148,15 +142,15 @@ namespace PengingatSholat
 
             if (hours == 0)
             {
-                return minutes + " menit";
+                return minutes + " min";
             }
 
             if (minutes == 0)
             {
-                return hours + " jam";
+                return hours + " hr";
             }
 
-            return hours + " jam " + minutes + " menit";
+            return hours + " hr " + minutes + " min";
         }
     }
 }

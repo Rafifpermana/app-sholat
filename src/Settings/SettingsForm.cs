@@ -29,7 +29,7 @@ namespace PengingatSholat
 
             SuspendLayout();
             ClientSize = new Size(640, 624);
-            Text = "Pengaturan Pengingat Sholat";
+            Text = "Pengingat Sholat Settings";
             Font = new Font("Segoe UI", 10.5f);
             BackColor = Color.White;
             ForeColor = Dark;
@@ -87,12 +87,12 @@ namespace PengingatSholat
 
         private void AddLocationSection(int y)
         {
-            AddTitle("Lokasi", y);
+            AddTitle("Location", y);
             Label cityLabel = AddLabel("", 32, y + 32, 400, Dark, ContentAlignment.MiddleLeft);
-            Button changeButton = AddButton("Ganti kota", 498, y + 30, 110);
+            Button changeButton = AddButton("Change city", 498, y + 30, 110);
 
             AddCheckBox(
-                "Ikuti lokasi laptop",
+                "Follow laptop location",
                 330,
                 y,
                 () => settings.AutoLocation,
@@ -101,7 +101,7 @@ namespace PengingatSholat
             fillers.Add(() =>
                 cityLabel.Text = settings.IsCityKnown
                     ? settings.City.Name
-                    : "Belum diketahui, silakan pilih kota"
+                    : "Not known yet, please choose a city"
             );
             changeButton.Click += (s, e) => ChangeCity();
         }
@@ -123,9 +123,9 @@ namespace PengingatSholat
 
         private void AddPrayerSection(int y)
         {
-            AddTitle("Sholat", y);
-            AddLabel("Saat waktunya tiba", 150, y, 300, Gray, ContentAlignment.MiddleLeft);
-            AddLabel("Koreksi menit", 470, y, 138, Gray, ContentAlignment.MiddleCenter);
+            AddTitle("Prayers", y);
+            AddLabel("When the time comes", 150, y, 300, Gray, ContentAlignment.MiddleLeft);
+            AddLabel("Adjust minutes", 470, y, 138, Gray, ContentAlignment.MiddleCenter);
             y += 38;
 
             foreach (Prayer prayer in Enum.GetValues(typeof(Prayer)))
@@ -141,7 +141,7 @@ namespace PengingatSholat
         private void AddModeOptions(Prayer prayer, int y)
         {
             Panel container = Place(new Panel { BackColor = OptionBackground }, 150, y, 300, 34);
-            string[] names = { "Adzan", "Tanpa suara", "Mati" };
+            string[] names = { "Adhan", "Silent", "Off" };
 
             foreach (PrayerMode mode in Enum.GetValues(typeof(PrayerMode)))
             {
@@ -183,8 +183,8 @@ namespace PengingatSholat
             Button minusButton = AddButton("−", 470, y, 36);
             Button plusButton = AddButton("+", 572, y, 36);
 
-            minusButton.AccessibleName = "Kurangi koreksi " + prayer;
-            plusButton.AccessibleName = "Tambah koreksi " + prayer;
+            minusButton.AccessibleName = "Decrease adjustment " + prayer;
+            plusButton.AccessibleName = "Increase adjustment " + prayer;
             minusButton.Click += (s, e) => Change(() => settings.ChangeAdjustment(prayer, -1));
             plusButton.Click += (s, e) => Change(() => settings.ChangeAdjustment(prayer, 1));
             fillers.Add(() => valueLabel.Text = settings.Adjustment[prayer].ToString("+0;−0;0"));
@@ -192,12 +192,12 @@ namespace PengingatSholat
 
         private void AddSoundSection(int y)
         {
-            AddTitle("Suara", y);
-            AddLabel("Volume adzan", 32, y + 38, 110, Dark, ContentAlignment.MiddleLeft);
+            AddTitle("Sound", y);
+            AddLabel("Adhan volume", 32, y + 38, 110, Dark, ContentAlignment.MiddleLeft);
 
             TrackBar slider = new TrackBar
             {
-                AccessibleName = "Volume adzan",
+                AccessibleName = "Adhan volume",
                 AutoSize = false,
                 Maximum = 100,
                 LargeChange = 10,
@@ -205,7 +205,7 @@ namespace PengingatSholat
             };
             Place(slider, 142, y + 44, 336, 28);
             Label percentLabel = AddLabel("", 480, y + 38, 50, Dark, ContentAlignment.MiddleRight);
-            Button testButton = AddButton("Tes", 544, y + 34, 64);
+            Button testButton = AddButton("Test", 544, y + 34, 64);
 
             fillers.Add(() => slider.Value = settings.Volume);
             fillers.Add(() => percentLabel.Text = settings.Volume + "%");
@@ -215,31 +215,31 @@ namespace PengingatSholat
 
         private void AddDisplaySection(int y)
         {
-            AddTitle("Tampilan dan mulai", y);
+            AddTitle("Display and startup", y);
 
             AddCheckBox(
-                "Jalan saat Windows menyala",
+                "Start with Windows",
                 32,
                 y + 34,
                 () => autoStart.IsEnabled,
                 autoStart.SetEnabled
             );
             AddCheckBox(
-                "Selalu tampil di layar",
+                "Always show on screen",
                 330,
                 y + 34,
                 () => settings.AlwaysVisible,
                 value => settings.AlwaysVisible = value
             );
             AddCheckBox(
-                "Ingatkan 10 menit sebelumnya",
+                "Remind me 10 minutes before",
                 32,
                 y + 66,
                 () => settings.RemindBefore,
                 value => settings.RemindBefore = value
             );
             AddCheckBox(
-                "Tampilkan jadwal saat mulai",
+                "Show schedule at startup",
                 330,
                 y + 66,
                 () => settings.ShowScheduleAtStart,
@@ -250,7 +250,7 @@ namespace PengingatSholat
         private void AddFooter(int y)
         {
             AddLabel(
-                "Perubahan langsung tersimpan.",
+                "Changes are saved automatically.",
                 32,
                 y + 8,
                 300,
@@ -258,7 +258,7 @@ namespace PengingatSholat
                 ContentAlignment.MiddleLeft
             );
 
-            Button doneButton = AddButton("Selesai", 498, y, 110);
+            Button doneButton = AddButton("Done", 498, y, 110);
             doneButton.Height = 40;
             doneButton.BackColor = Color.Black;
             doneButton.ForeColor = Color.White;

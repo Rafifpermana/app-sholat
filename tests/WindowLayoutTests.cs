@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -40,6 +41,24 @@ namespace PengingatSholat.Tests
             );
         }
 
+        [Fact]
+        public void Windows_TextFitsInsideControls()
+        {
+            using (
+                Form settings = new SettingsForm(new Settings(), new AutoStart("Software", "uji"))
+            )
+            using (Form picker = new CityPickerForm(CityList.Find("2622")))
+            {
+                IEnumerable<string> cutOff = AllControls(settings)
+                    .Concat(AllControls(picker))
+                    .Where(control => control is Label || control is ButtonBase)
+                    .Where(control => control.GetPreferredSize(Size.Empty).Width > control.Width)
+                    .Select(Describe);
+
+                Assert.Equal("", string.Join(Environment.NewLine, cutOff));
+            }
+        }
+
         // Program uji biasanya memakai ukuran 100%, jadi ukurannya diatur sendiri di utas baru
         private static string FindOverlaps(int dpiMode, Func<Form> create)
         {
@@ -71,6 +90,13 @@ namespace PengingatSholat.Tests
             thread.Join();
 
             return string.Join(Environment.NewLine, result);
+        }
+
+        private static IEnumerable<Control> AllControls(Control parent)
+        {
+            return parent
+                .Controls.Cast<Control>()
+                .SelectMany(control => AllControls(control).Concat(new[] { control }));
         }
 
         private static string Describe(Control control)

@@ -8,10 +8,10 @@ namespace PengingatSholat
     public class CityPickerForm : Form
     {
         private readonly Label hint = new Label();
-        private readonly TextBox searchBox = new TextBox { AccessibleName = "Cari kota" };
+        private readonly TextBox searchBox = new TextBox { AccessibleName = "Search city" };
         private readonly ListBox list = new ListBox
         {
-            AccessibleName = "Daftar kota",
+            AccessibleName = "City list",
             DisplayMember = nameof(City.Name),
             IntegralHeight = false,
             Dock = DockStyle.Fill,
@@ -19,12 +19,12 @@ namespace PengingatSholat
         private readonly Panel container = new Panel();
         private readonly Button selectButton = new Button
         {
-            Text = "Pilih",
+            Text = "Select",
             DialogResult = DialogResult.OK,
         };
         private readonly Button closeButton = new Button
         {
-            Text = "Batal",
+            Text = "Cancel",
             DialogResult = DialogResult.Cancel,
         };
 
@@ -37,7 +37,7 @@ namespace PengingatSholat
         {
             SuspendLayout();
             ClientSize = new Size(380, 460);
-            Text = "Pilih kota";
+            Text = "Choose a city";
             Font = new Font("Segoe UI", 10.5f);
             BackColor = Color.White;
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -80,8 +80,8 @@ namespace PengingatSholat
             list.SelectedIndex = hasItems ? 0 : -1;
             selectButton.Enabled = hasItems;
             hint.Text = hasItems
-                ? "Ketik nama kota atau kabupaten"
-                : "Tidak ditemukan, coba nama lain";
+                ? "Type the name of a city or regency"
+                : "Not found, try another name";
         }
     }
 }

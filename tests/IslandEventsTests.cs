@@ -63,10 +63,7 @@ namespace PengingatSholat.Tests
         {
             PrayerTime dzuhur = new PrayerTime { Prayer = Prayer.Dzuhur, Time = At(11, 56, 0) };
 
-            Assert.Equal(
-                "Sejak 11:56, 25 menit lalu",
-                PrayerClock.MissedText(dzuhur, At(12, 21, 40))
-            );
+            Assert.Equal("At 11:56, 25 min ago", PrayerClock.MissedText(dzuhur, At(12, 21, 40)));
         }
 
         [Fact]

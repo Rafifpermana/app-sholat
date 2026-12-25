@@ -87,8 +87,8 @@ namespace PengingatSholat.Tests
         }
 
         [Theory]
-        [InlineData(true, "Perkiraan 1 jam 20 menit")]
-        [InlineData(false, "1 jam 20 menit lagi")]
+        [InlineData(true, "About 1 hr 20 min left")]
+        [InlineData(false, "1 hr 20 min left")]
         public void IslandText_MarksEstimate(bool isEstimate, string expected)
         {
             DateTimeOffset now = new DateTimeOffset(2027, 1, 15, 16, 50, 0, Wib);

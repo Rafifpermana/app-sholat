@@ -22,7 +22,7 @@ namespace PengingatSholat
     {
         private readonly NotifyIcon icon = new NotifyIcon();
         private readonly ContextMenuStrip menu = new ContextMenuStrip();
-        private readonly ToolStripMenuItem muteMenu = new ToolStripMenuItem("Senyapkan");
+        private readonly ToolStripMenuItem muteMenu = new ToolStripMenuItem("Mute");
         private readonly ToolStripItem unmuteItem;
         private readonly ToolStripMenuItem alwaysVisibleItem;
         private Prayer? shownPrayer;
@@ -32,23 +32,23 @@ namespace PengingatSholat
 
         public TrayIcon()
         {
-            AddItem(menu.Items, "Jadwal hari ini", TrayCommand.OpenSchedule);
-            AddItem(menu.Items, "Tes adzan", TrayCommand.TestAdhan);
+            AddItem(menu.Items, "Today's schedule", TrayCommand.OpenSchedule);
+            AddItem(menu.Items, "Test adhan", TrayCommand.TestAdhan);
 
             menu.Items.Add(muteMenu);
-            AddItem(muteMenu.DropDownItems, "1 jam", TrayCommand.MuteOneHour);
-            AddItem(muteMenu.DropDownItems, "2 jam", TrayCommand.MuteTwoHours);
-            AddItem(muteMenu.DropDownItems, "Sampai besok", TrayCommand.MuteUntilTomorrow);
-            unmuteItem = AddItem(menu.Items, "Bunyikan lagi", TrayCommand.Unmute);
+            AddItem(muteMenu.DropDownItems, "1 hour", TrayCommand.MuteOneHour);
+            AddItem(muteMenu.DropDownItems, "2 hours", TrayCommand.MuteTwoHours);
+            AddItem(muteMenu.DropDownItems, "Until tomorrow", TrayCommand.MuteUntilTomorrow);
+            unmuteItem = AddItem(menu.Items, "Unmute", TrayCommand.Unmute);
 
             alwaysVisibleItem = AddItem(
                 menu.Items,
-                "Selalu tampil di layar",
+                "Always show on screen",
                 TrayCommand.AlwaysVisible
             );
-            AddItem(menu.Items, "Pengaturan", TrayCommand.OpenSettings);
+            AddItem(menu.Items, "Settings", TrayCommand.OpenSettings);
             menu.Items.Add(new ToolStripSeparator());
-            AddItem(menu.Items, "Keluar", TrayCommand.Exit);
+            AddItem(menu.Items, "Exit", TrayCommand.Exit);
 
             icon.ContextMenuStrip = menu;
             icon.MouseClick += OnIconClicked;

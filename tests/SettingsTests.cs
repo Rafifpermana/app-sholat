@@ -193,8 +193,8 @@ namespace PengingatSholat.Tests
         }
 
         [Theory]
-        [InlineData("25 17:50", "Senyap sampai 17:50")]
-        [InlineData("26 00:00", "Senyap sampai besok")]
+        [InlineData("25 17:50", "Muted until 17:50")]
+        [InlineData("26 00:00", "Muted until tomorrow")]
         public void MuteText_TimeOrTomorrow(string until, string expected)
         {
             Assert.Equal(expected, PrayerClock.MuteText(At(until)));

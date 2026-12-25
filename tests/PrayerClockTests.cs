@@ -64,10 +64,10 @@ namespace PengingatSholat.Tests
         }
 
         [Theory]
-        [InlineData(80 * 60, "1 jam 20 menit lagi")]
-        [InlineData(60 * 60, "1 jam lagi")]
-        [InlineData(59 * 60, "59 menit lagi")]
-        [InlineData(30, "1 menit lagi")]
+        [InlineData(80 * 60, "1 hr 20 min left")]
+        [InlineData(60 * 60, "1 hr left")]
+        [InlineData(59 * 60, "59 min left")]
+        [InlineData(30, "1 min left")]
         public void RemainingText_IsReadable(int seconds, string expected)
         {
             Assert.Equal(expected, PrayerClock.RemainingText(TimeSpan.FromSeconds(seconds)));
@@ -89,7 +89,7 @@ namespace PengingatSholat.Tests
 
                 string result = PrayerClock.TrayText(maghrib, At(25, 16, 50));
 
-                Assert.Equal("Maghrib 18:10 - 1 jam 20 menit lagi", result);
+                Assert.Equal("Maghrib 18:10 - 1 hr 20 min left", result);
             }
             finally
             {

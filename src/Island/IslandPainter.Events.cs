@@ -15,7 +15,7 @@ namespace PengingatSholat
             DrawIcon(g, prayer, new RectangleF(20, 16, 28, 28));
             DrawText(
                 g,
-                prayer + " sebentar lagi",
+                prayer + " starts soon",
                 17,
                 true,
                 White,
@@ -50,7 +50,7 @@ namespace PengingatSholat
             );
             DrawText(
                 g,
-                "Telah tiba, " + time + " di " + content.City,
+                "It's time, " + time + " in " + content.City,
                 15,
                 false,
                 Gray,
@@ -66,7 +66,7 @@ namespace PengingatSholat
             DrawButton(
                 g,
                 IslandLayout.Stop,
-                content.IsAudible ? "Hentikan" : "Oke",
+                content.IsAudible ? "Stop" : "OK",
                 ColorOf(prayer),
                 ButtonGray
             );
@@ -79,7 +79,7 @@ namespace PengingatSholat
             DrawIcon(g, prayer, new RectangleF(22, 22, 40, 40));
             DrawText(
                 g,
-                prayer + " sudah masuk",
+                prayer + " has started",
                 20,
                 true,
                 White,
@@ -95,7 +95,7 @@ namespace PengingatSholat
                 new RectangleF(77, 44, 270, 22),
                 StringAlignment.Near
             );
-            DrawButton(g, IslandLayout.Ok, "Oke", Color.FromArgb(42, 42, 46), White);
+            DrawButton(g, IslandLayout.Ok, "OK", Color.FromArgb(42, 42, 46), White);
         }
 
         private static void DrawMutedIcon(Graphics g, RectangleF area)

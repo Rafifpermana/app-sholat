@@ -112,7 +112,7 @@ namespace PengingatSholat
             );
             tray.SetPrayer(
                 next.Prayer,
-                PrayerClock.TrayText(next, now) + (isMuted ? " (senyap)" : "")
+                PrayerClock.TrayText(next, now) + (isMuted ? " (muted)" : "")
             );
             tray.UpdateMenu(isMuted, settings.AlwaysVisible);
 

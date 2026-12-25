@@ -204,7 +204,9 @@ namespace PengingatSholat
             PrayerTime next = content.Next;
             DaySchedule day = next.Day;
             string remaining = PrayerClock.RemainingText(next.Time - content.Now);
-            string source = day.IsEstimate ? "Perkiraan, menunggu internet" : "Jadwal Kemenag RI";
+            string source = day.IsEstimate
+                ? "Estimate, waiting for internet"
+                : "Kemenag RI schedule";
 
             DrawText(
                 g,
@@ -217,7 +219,7 @@ namespace PengingatSholat
             );
             DrawText(
                 g,
-                "Menuju " + next.Prayer,
+                "Until " + next.Prayer,
                 15,
                 true,
                 ColorOf(next.Prayer),
@@ -259,8 +261,8 @@ namespace PengingatSholat
                 new RectangleF(28, 252, 300, 40),
                 StringAlignment.Near
             );
-            DrawButton(g, IslandLayout.Settings, "Pengaturan", ButtonGray, White);
-            DrawButton(g, IslandLayout.Close, "Tutup", ButtonGray, White);
+            DrawButton(g, IslandLayout.Settings, "Settings", ButtonGray, White);
+            DrawButton(g, IslandLayout.Close, "Close", ButtonGray, White);
         }
 
         private static void DrawPrayerTimes(Graphics g, IslandContent content)

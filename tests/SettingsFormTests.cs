@@ -70,31 +70,31 @@ namespace PengingatSholat.Tests
         [Fact]
         public void Open_ShowsSettingsWithoutChanges()
         {
-            Assert.True(Find<RadioButton>("Isya Adzan").Checked);
-            Assert.True(Find<CheckBox>("Selalu tampil di layar").Checked);
-            Assert.False(Find<CheckBox>("Tampilkan jadwal saat mulai").Checked);
-            Assert.False(Find<CheckBox>("Jalan saat Windows menyala").Checked);
-            Assert.Equal(80, Find<TrackBar>("Volume adzan").Value);
+            Assert.True(Find<RadioButton>("Isya Adhan").Checked);
+            Assert.True(Find<CheckBox>("Always show on screen").Checked);
+            Assert.False(Find<CheckBox>("Show schedule at startup").Checked);
+            Assert.False(Find<CheckBox>("Start with Windows").Checked);
+            Assert.Equal(80, Find<TrackBar>("Adhan volume").Value);
             Assert.Equal(0, changeCount);
         }
 
         [Fact]
         public void ModeOption_ChangesOnlyThatPrayer()
         {
-            Find<RadioButton>("Dzuhur Tanpa suara").Checked = true;
+            Find<RadioButton>("Dzuhur Silent").Checked = true;
 
             Assert.Equal(PrayerMode.Silent, settings.Mode[Prayer.Dzuhur]);
             Assert.Equal(PrayerMode.Adhan, settings.Mode[Prayer.Ashar]);
-            Assert.False(Find<RadioButton>("Dzuhur Adzan").Checked);
+            Assert.False(Find<RadioButton>("Dzuhur Adhan").Checked);
             Assert.Equal(1, changeCount);
         }
 
         [Fact]
         public void VolumeAndCheckBox_ChangeSettingsDirectly()
         {
-            Find<TrackBar>("Volume adzan").Value = 35;
-            Find<CheckBox>("Ingatkan 10 menit sebelumnya").Checked = false;
-            Find<CheckBox>("Jalan saat Windows menyala").Checked = true;
+            Find<TrackBar>("Adhan volume").Value = 35;
+            Find<CheckBox>("Remind me 10 minutes before").Checked = false;
+            Find<CheckBox>("Start with Windows").Checked = true;
 
             Assert.Equal(35, settings.Volume);
             Assert.False(settings.RemindBefore);
@@ -109,7 +109,7 @@ namespace PengingatSholat.Tests
 
             window.RefreshValues();
 
-            Assert.False(Find<CheckBox>("Selalu tampil di layar").Checked);
+            Assert.False(Find<CheckBox>("Always show on screen").Checked);
             Assert.Equal(0, changeCount);
         }
 
