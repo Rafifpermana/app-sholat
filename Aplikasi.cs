@@ -26,11 +26,14 @@ namespace PengingatSholat
         private DateTimeOffset terakhirMuat = DateTimeOffset.MinValue;
         private bool sedangMuat;
         private Bentuk bentuk = Bentuk.Kecil;
+        private WaktuSholat sorotan;
 
         public Aplikasi()
         {
             tray.KeluarDiklik += SaatKeluar;
             tray.Diklik += SaatTrayDiklik;
+            tray.TesAdzanDiklik += SaatTesAdzan;
+            tray.TesTerlewatDiklik += SaatTesTerlewat;
             pulau.TombolDiklik += SaatTombolDiklik;
             timer.Tick += SaatMenitBerganti;
             jedaJaringan.Tick += SaatJaringanSiap;
@@ -54,19 +57,28 @@ namespace PengingatSholat
             List<JadwalHari> lengkap = HitungLokal.Lengkapi(jadwal, hariIni, Lintang, Bujur, Zona);
             WaktuSholat berikutnya = Penentu.Berikutnya(sekarang, lengkap);
 
+            if (bentuk == Bentuk.Segera && sekarang >= sorotan.Waktu)
+            {
+                bentuk = Bentuk.Adzan;
+            }
+
             pulau.Ganti(
                 new IsiPulau
                 {
                     Bentuk = bentuk,
                     Berikutnya = berikutnya,
+                    Sorotan = sorotan,
                     Sekarang = sekarang,
                     Kota = Kota,
                 }
             );
-            pulau.Show();
             tray.Atur(berikutnya.Sholat, Penentu.TeksTray(berikutnya, sekarang));
 
-            timer.Interval = (int)Penentu.JedaKeMenitBerikutnya(sekarang).TotalMilliseconds + 50;
+            TimeSpan jeda =
+                bentuk == Bentuk.Segera
+                    ? Penentu.JedaHitungMundur(sorotan.Waktu - sekarang)
+                    : Penentu.JedaKeMenitBerikutnya(sekarang);
+            timer.Interval = (int)jeda.TotalMilliseconds + 50;
             timer.Start();
         }
 
@@ -89,6 +101,22 @@ namespace PengingatSholat
         {
             bentuk = baru;
             Perbarui();
+        }
+
+        private void Sorot(Bentuk baru, DateTimeOffset waktu)
+        {
+            sorotan = new WaktuSholat { Sholat = Sholat.Maghrib, Waktu = waktu };
+            Pindah(baru);
+        }
+
+        private void SaatTesAdzan(object sender, EventArgs e)
+        {
+            Sorot(Bentuk.Segera, DateTimeOffset.Now.AddSeconds(5));
+        }
+
+        private void SaatTesTerlewat(object sender, EventArgs e)
+        {
+            Sorot(Bentuk.Terlewat, DateTimeOffset.Now.AddMinutes(-25));
         }
 
         private void SaatTombolDiklik(object sender, Tombol tombol)

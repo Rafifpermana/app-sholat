@@ -7,7 +7,7 @@ using System.Globalization;
 
 namespace PengingatSholat
 {
-    public static class PelukisPulau
+    public static partial class PelukisPulau
     {
         private static readonly Color Putih = Color.White;
         private static readonly Color Abu = Color.FromArgb(201, 201, 206);
@@ -29,6 +29,15 @@ namespace PengingatSholat
 
                 switch (isi.Bentuk)
                 {
+                    case Bentuk.Segera:
+                        Segera(g, isi);
+                        break;
+                    case Bentuk.Adzan:
+                        Adzan(g, isi);
+                        break;
+                    case Bentuk.Terlewat:
+                        Terlewat(g, isi);
+                        break;
                     case Bentuk.Jadwal:
                         Jadwal(g, isi);
                         break;

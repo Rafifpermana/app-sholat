@@ -7,6 +7,9 @@ namespace PengingatSholat
     {
         Kecil,
         Jadwal,
+        Segera,
+        Adzan,
+        Terlewat,
     }
 
     public enum Tombol
@@ -14,19 +17,25 @@ namespace PengingatSholat
         Tidak,
         Buka,
         Tutup,
+        Hentikan,
+        Oke,
     }
 
     public class IsiPulau
     {
         public Bentuk Bentuk { get; set; }
         public WaktuSholat Berikutnya { get; set; }
+        public WaktuSholat Sorotan { get; set; }
         public DateTimeOffset Sekarang { get; set; }
         public string Kota { get; set; }
+        public float Detik { get; set; }
     }
 
     public static class Tata
     {
         public static readonly RectangleF Tutup = new RectangleF(456, 252, 76, 40);
+        public static readonly RectangleF Hentikan = new RectangleF(382, 32, 104, 44);
+        public static readonly RectangleF Oke = new RectangleF(358, 20, 72, 44);
 
         public static SizeF Ukuran(Bentuk bentuk)
         {
@@ -34,6 +43,12 @@ namespace PengingatSholat
             {
                 case Bentuk.Jadwal:
                     return new SizeF(560, 314);
+                case Bentuk.Segera:
+                    return new SizeF(348, 60);
+                case Bentuk.Adzan:
+                    return new SizeF(512, 108);
+                case Bentuk.Terlewat:
+                    return new SizeF(452, 84);
                 default:
                     return new SizeF(286, 38);
             }
@@ -41,12 +56,24 @@ namespace PengingatSholat
 
         public static Tombol TombolDi(Bentuk bentuk, PointF titik)
         {
-            if (bentuk == Bentuk.Kecil)
+            switch (bentuk)
             {
-                return Tombol.Buka;
+                case Bentuk.Kecil:
+                    return Tombol.Buka;
+                case Bentuk.Jadwal:
+                    return Tutup.Contains(titik) ? Tombol.Tutup : Tombol.Tidak;
+                case Bentuk.Adzan:
+                    return Hentikan.Contains(titik) ? Tombol.Hentikan : Tombol.Tidak;
+                case Bentuk.Terlewat:
+                    return Oke.Contains(titik) ? Tombol.Oke : Tombol.Tidak;
+                default:
+                    return Tombol.Tidak;
             }
+        }
 
-            return Tutup.Contains(titik) ? Tombol.Tutup : Tombol.Tidak;
+        public static bool Tampil(Bentuk bentuk, bool layarPenuh)
+        {
+            return bentuk != Bentuk.Kecil || !layarPenuh;
         }
 
         public static float PosisiMatahari(JadwalHari hari, DateTimeOffset sekarang)

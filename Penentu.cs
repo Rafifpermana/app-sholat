@@ -97,6 +97,28 @@ namespace PengingatSholat
             return sejakMuat >= jeda;
         }
 
+        public static string TeksHitungMundur(TimeSpan sisa)
+        {
+            int semuaDetik = (int)Math.Ceiling(sisa.TotalSeconds);
+
+            return semuaDetik / 60 + ":" + (semuaDetik % 60).ToString("00");
+        }
+
+        public static TimeSpan JedaHitungMundur(TimeSpan sisa)
+        {
+            double detikBerikutnya = Math.Ceiling(sisa.TotalSeconds) - 1;
+
+            return sisa - TimeSpan.FromSeconds(detikBerikutnya);
+        }
+
+        public static string TeksTerlewat(WaktuSholat masuk, DateTimeOffset sekarang)
+        {
+            string jam = masuk.Waktu.ToString("HH:mm", CultureInfo.InvariantCulture);
+            double menitPenuh = Math.Floor((sekarang - masuk.Waktu).TotalMinutes);
+
+            return "Sejak " + jam + ", " + Lama(TimeSpan.FromMinutes(menitPenuh)) + " lalu";
+        }
+
         private static string Lama(TimeSpan sisa)
         {
             int semuaMenit = (int)Math.Ceiling(sisa.TotalMinutes);
