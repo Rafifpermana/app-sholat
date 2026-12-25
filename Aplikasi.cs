@@ -32,6 +32,7 @@ namespace PengingatSholat
         private List<JadwalHari> jadwal = new List<JadwalHari>();
         private DateTimeOffset terakhirMuat = DateTimeOffset.MinValue;
         private bool sedangMuat;
+        private PengaturanForm jendela;
         private Bentuk bentuk;
         private WaktuSholat sorotan;
         private DateTimeOffset sudahSampai;
@@ -225,13 +226,39 @@ namespace PengingatSholat
                     break;
                 case Perintah.SelaluTampil:
                     pengaturan.SelaluTampil = !pengaturan.SelaluTampil;
+                    jendela?.Segarkan();
                     pengaturan.Simpan(berkasPengaturan);
                     Perbarui();
+                    break;
+                case Perintah.BukaPengaturan:
+                    BukaPengaturan();
                     break;
                 case Perintah.Keluar:
                     ExitThread();
                     break;
             }
+        }
+
+        private void BukaPengaturan()
+        {
+            if (jendela == null)
+            {
+                jendela = new PengaturanForm(pengaturan, new MulaiOtomatis());
+                jendela.Berubah += SaatPengaturanBerubah;
+                jendela.TesDiklik += (s, e) => TesAdzan();
+                jendela.FormClosed += (s, e) => jendela = null;
+                jendela.Show();
+            }
+
+            jendela.WindowState = FormWindowState.Normal;
+            jendela.Activate();
+        }
+
+        private void SaatPengaturanBerubah(object sender, EventArgs e)
+        {
+            pengaturan.Simpan(berkasPengaturan);
+            pemutar.AturVolume(pengaturan.Volume);
+            Perbarui();
         }
 
         private void SaatSuaraSelesai(object sender, EventArgs e)
@@ -248,6 +275,11 @@ namespace PengingatSholat
         private void SaatTombolDiklik(object sender, Tombol tombol)
         {
             Pindah(tombol == Tombol.Buka ? Bentuk.Jadwal : Bentuk.Kecil);
+
+            if (tombol == Tombol.Pengaturan)
+            {
+                BukaPengaturan();
+            }
         }
 
         private void SaatTrayDiklik(object sender, EventArgs e)
@@ -289,6 +321,7 @@ namespace PengingatSholat
                 SystemEvents.TimeChanged -= SaatPerluCek;
                 jedaJaringan.Dispose();
                 jedaTutup.Dispose();
+                jendela?.Dispose();
                 pemutar.Dispose();
                 timer.Dispose();
                 tray.Dispose();

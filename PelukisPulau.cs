@@ -227,6 +227,7 @@ namespace PengingatSholat
                 new RectangleF(28, 252, 300, 40),
                 StringAlignment.Near
             );
+            GambarTombol(g, Tata.Pengaturan, "Pengaturan", AbuTombol, Putih);
             GambarTombol(g, Tata.Tutup, "Tutup", AbuTombol, Putih);
         }
 

@@ -18,6 +18,7 @@ namespace PengingatSholat
         Buka,
         Tutup,
         Hentikan,
+        Pengaturan,
         Oke,
     }
 
@@ -36,6 +37,7 @@ namespace PengingatSholat
 
     public static class Tata
     {
+        public static readonly RectangleF Pengaturan = new RectangleF(338, 252, 108, 40);
         public static readonly RectangleF Tutup = new RectangleF(456, 252, 76, 40);
         public static readonly RectangleF Hentikan = new RectangleF(382, 32, 104, 44);
         public static readonly RectangleF Oke = new RectangleF(358, 20, 72, 44);
@@ -64,6 +66,11 @@ namespace PengingatSholat
                 case Bentuk.Kecil:
                     return Tombol.Buka;
                 case Bentuk.Jadwal:
+                    if (Pengaturan.Contains(titik))
+                    {
+                        return Tombol.Pengaturan;
+                    }
+
                     return Tutup.Contains(titik) ? Tombol.Tutup : Tombol.Tidak;
                 case Bentuk.Adzan:
                     return Hentikan.Contains(titik) ? Tombol.Hentikan : Tombol.Tidak;

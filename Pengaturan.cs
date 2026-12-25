@@ -120,6 +120,11 @@ namespace PengingatSholat
             return hasil;
         }
 
+        public void UbahKoreksi(Sholat sholat, int selisih)
+        {
+            Koreksi[sholat] = Math.Max(-10, Math.Min(10, Koreksi[sholat] + selisih));
+        }
+
         private TimeSpan Geser(Sholat sholat)
         {
             return TimeSpan.FromMinutes(Koreksi[sholat]);

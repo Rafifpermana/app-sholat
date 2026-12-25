@@ -9,7 +9,7 @@ namespace PengingatSholat
         private readonly object kunci = new object();
         private readonly Mp3FileReaderBase pembaca;
         private readonly VolumeSampleProvider suara;
-        private readonly float keras;
+        private float keras;
         private bool senyap;
         private bool ditutup;
 
@@ -31,6 +31,12 @@ namespace PengingatSholat
                 senyap = value;
                 suara.Volume = senyap ? 0 : keras;
             }
+        }
+
+        public void AturVolume(int volume)
+        {
+            keras = volume / 100f;
+            suara.Volume = senyap ? 0 : keras;
         }
 
         public WaveFormat WaveFormat

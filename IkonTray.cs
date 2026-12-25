@@ -14,6 +14,7 @@ namespace PengingatSholat
         SenyapSampaiBesok,
         BatalSenyap,
         SelaluTampil,
+        BukaPengaturan,
         Keluar,
     }
 
@@ -41,6 +42,7 @@ namespace PengingatSholat
             batalSenyap = Tambah(menu.Items, "Bunyikan lagi", Perintah.BatalSenyap);
 
             selaluTampil = Tambah(menu.Items, "Selalu tampil di layar", Perintah.SelaluTampil);
+            Tambah(menu.Items, "Pengaturan", Perintah.BukaPengaturan);
             menu.Items.Add(new ToolStripSeparator());
             Tambah(menu.Items, "Keluar", Perintah.Keluar);
 

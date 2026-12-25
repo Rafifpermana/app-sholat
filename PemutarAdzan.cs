@@ -63,6 +63,11 @@ namespace PengingatSholat
             }
         }
 
+        public void AturVolume(int volume)
+        {
+            sumber?.AturVolume(volume);
+        }
+
         public void BunyiPendek()
         {
             SystemSounds.Exclamation.Play();
