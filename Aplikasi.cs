@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Net.NetworkInformation;
 using System.Threading;
 using System.Windows.Forms;
+using Microsoft.Win32;
 using Timer = System.Windows.Forms.Timer;
 
 namespace PengingatSholat
@@ -16,6 +17,7 @@ namespace PengingatSholat
         private static readonly TimeSpan Zona = TimeSpan.FromHours(7);
 
         private readonly SumberKemenag sumber = new SumberKemenag();
+        private readonly Riwayat riwayat = new Riwayat();
         private readonly PulauForm pulau = new PulauForm();
         private readonly IkonTray tray = new IkonTray();
         private readonly Timer timer = new Timer();
@@ -27,20 +29,24 @@ namespace PengingatSholat
         private bool sedangMuat;
         private Bentuk bentuk = Bentuk.Kecil;
         private WaktuSholat sorotan;
+        private DateTimeOffset sudahSampai;
 
         public Aplikasi()
         {
             tray.KeluarDiklik += SaatKeluar;
             tray.Diklik += SaatTrayDiklik;
             tray.TesAdzanDiklik += SaatTesAdzan;
-            tray.TesTerlewatDiklik += SaatTesTerlewat;
             pulau.TombolDiklik += SaatTombolDiklik;
-            timer.Tick += SaatMenitBerganti;
+            timer.Tick += SaatPerluCek;
             jedaJaringan.Tick += SaatJaringanSiap;
 
             layar = SynchronizationContext.Current;
             NetworkChange.NetworkAddressChanged += SaatJaringanBerubah;
+            SystemEvents.PowerModeChanged += SaatPerluCek;
+            SystemEvents.SessionSwitch += SaatPerluCek;
+            SystemEvents.TimeChanged += SaatPerluCek;
 
+            sudahSampai = riwayat.Baca() ?? AturanAdzan.Awal(DateTimeOffset.Now);
             Perbarui();
         }
 
@@ -57,10 +63,7 @@ namespace PengingatSholat
             List<JadwalHari> lengkap = HitungLokal.Lengkapi(jadwal, hariIni, Lintang, Bujur, Zona);
             WaktuSholat berikutnya = Penentu.Berikutnya(sekarang, lengkap);
 
-            if (bentuk == Bentuk.Segera && sekarang >= sorotan.Waktu)
-            {
-                bentuk = Bentuk.Adzan;
-            }
+            IkutiAturan(sekarang, lengkap);
 
             pulau.Ganti(
                 new IsiPulau
@@ -80,6 +83,31 @@ namespace PengingatSholat
                     : Penentu.JedaKeMenitBerikutnya(sekarang);
             timer.Interval = (int)jeda.TotalMilliseconds + 50;
             timer.Start();
+        }
+
+        private void IkutiAturan(DateTimeOffset sekarang, List<JadwalHari> lengkap)
+        {
+            sudahSampai = AturanAdzan.Benarkan(sudahSampai, sekarang);
+            Keputusan baru = AturanAdzan.Putuskan(sekarang, sudahSampai, lengkap);
+
+            if (baru.Bentuk == Bentuk.Adzan || baru.Bentuk == Bentuk.Terlewat)
+            {
+                sudahSampai = baru.Sholat.Waktu;
+                riwayat.Simpan(sudahSampai);
+                Catatan.Tulis(
+                    baru.Bentuk
+                        + ": "
+                        + baru.Sholat.Sholat
+                        + " "
+                        + baru.Sholat.Waktu.ToString("HH.mm")
+                );
+            }
+
+            if (!AturanAdzan.Bertahan(bentuk, sorotan, baru, sekarang))
+            {
+                bentuk = baru.Bentuk;
+                sorotan = baru.Sholat;
+            }
         }
 
         private async void MuatJadwal(DateTimeOffset sekarang)
@@ -103,20 +131,10 @@ namespace PengingatSholat
             Perbarui();
         }
 
-        private void Sorot(Bentuk baru, DateTimeOffset waktu)
-        {
-            sorotan = new WaktuSholat { Sholat = Sholat.Maghrib, Waktu = waktu };
-            Pindah(baru);
-        }
-
         private void SaatTesAdzan(object sender, EventArgs e)
         {
-            Sorot(Bentuk.Segera, DateTimeOffset.Now.AddSeconds(5));
-        }
-
-        private void SaatTesTerlewat(object sender, EventArgs e)
-        {
-            Sorot(Bentuk.Terlewat, DateTimeOffset.Now.AddMinutes(-25));
+            sorotan = new WaktuSholat { Sholat = Sholat.Maghrib, Waktu = DateTimeOffset.Now };
+            Pindah(Bentuk.Adzan);
         }
 
         private void SaatTombolDiklik(object sender, Tombol tombol)
@@ -129,7 +147,7 @@ namespace PengingatSholat
             Pindah(bentuk == Bentuk.Jadwal ? Bentuk.Kecil : Bentuk.Jadwal);
         }
 
-        private void SaatMenitBerganti(object sender, EventArgs e)
+        private void SaatPerluCek(object sender, EventArgs e)
         {
             Perbarui();
         }
@@ -162,6 +180,9 @@ namespace PengingatSholat
             if (disposing)
             {
                 NetworkChange.NetworkAddressChanged -= SaatJaringanBerubah;
+                SystemEvents.PowerModeChanged -= SaatPerluCek;
+                SystemEvents.SessionSwitch -= SaatPerluCek;
+                SystemEvents.TimeChanged -= SaatPerluCek;
                 jedaJaringan.Dispose();
                 timer.Dispose();
                 tray.Dispose();

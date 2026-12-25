@@ -14,15 +14,11 @@ namespace PengingatSholat
         public event EventHandler KeluarDiklik;
         public event EventHandler Diklik;
         public event EventHandler TesAdzanDiklik;
-        public event EventHandler TesTerlewatDiklik;
 
         public IkonTray()
         {
             menu.Items.Add("Tes adzan", null, (s, e) =>
                 TesAdzanDiklik?.Invoke(this, EventArgs.Empty)
-            );
-            menu.Items.Add("Tes terlewat", null, (s, e) =>
-                TesTerlewatDiklik?.Invoke(this, EventArgs.Empty)
             );
             menu.Items.Add("Keluar", null, SaatKeluarDiklik);
             ikon.ContextMenuStrip = menu;
