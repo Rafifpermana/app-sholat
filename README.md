@@ -8,7 +8,7 @@ A small Windows app that shows the next prayer time at the top of your screen, i
 
 1. Download `PengingatSholat-Setup.exe` from the [Releases page](../../releases/latest).
 2. Open the file. It is not digitally signed, so Windows may show a warning. If you trust the file, choose **More info**, then **Run anyway**.
-3. The installer is in Indonesian. Leave **Jalan saat Windows menyala** ticked to start the app with Windows, then click **Lanjut** (Next).
+3. Leave **Start with Windows** ticked if you want the app to start by itself, then click **Next**.
 
 You need Windows 11, or Windows 10 version 1903 or later. Administrator rights are not needed.
 
