@@ -98,3 +98,9 @@ Then open `installer/PengingatSholat.iss` in Inno Setup and press **Ctrl+F9**. T
 | `assets`       | Icon, city list, image, and adhan recordings        |
 | `tests`        | All tests                                           |
 | `installer`    | Installer script                                    |
+
+## License
+
+The code is under the [MIT license](LICENSE). The app uses [NAudio](https://github.com/naudio/NAudio) by Mark Heath, which is also under the MIT license.
+
+The adhan recordings in `assets/sounds` are not covered by this license. The rights to them belong to their owners, so check before you reuse them.
