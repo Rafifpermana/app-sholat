@@ -18,6 +18,7 @@ namespace PengingatSholat
         private readonly PulauForm pulau = new PulauForm();
         private readonly IkonTray tray = new IkonTray();
         private readonly PemutarAdzan pemutar = new PemutarAdzan();
+        private readonly PencariLokasi lokasi;
         private readonly Timer timer = new Timer();
         private readonly Timer jedaJaringan = new Timer { Interval = 2000 };
         private readonly Timer jedaTutup = new Timer();
@@ -27,6 +28,7 @@ namespace PengingatSholat
         private DateTimeOffset terakhirMuat = DateTimeOffset.MinValue;
         private bool sedangMuat;
         private Kota kotaJadwal;
+        private bool sudahDiminta;
         private PengaturanForm jendela;
         private Bentuk bentuk;
         private WaktuSholat sorotan;
@@ -47,6 +49,9 @@ namespace PengingatSholat
             pengaturan = Pengaturan.Muat(berkasPengaturan);
             bentuk = pengaturan.JadwalSaatMulai ? Bentuk.Jadwal : Bentuk.Kecil;
 
+            lokasi = new PencariLokasi(pengaturan);
+            lokasi.Ditemukan += SaatKotaDitemukan;
+            lokasi.Gagal += SaatLokasiGagal;
             tray.Diklik += SaatTrayDiklik;
             tray.Dipilih += SaatMenuDipilih;
             pulau.TombolDiklik += SaatTombolDiklik;
@@ -69,6 +74,7 @@ namespace PengingatSholat
         {
             DateTimeOffset sekarang = DateTimeOffset.Now;
             GantiJadwalKalauPindahKota();
+            lokasi.Periksa(sekarang);
 
             if (!sedangMuat && Penentu.PerluMuat(sekarang, terakhirMuat, jadwal))
             {
@@ -318,6 +324,22 @@ namespace PengingatSholat
             Perbarui();
         }
 
+        private void SaatKotaDitemukan(object sender, EventArgs e)
+        {
+            pengaturan.Simpan(berkasPengaturan);
+            jendela?.Segarkan();
+            Perbarui();
+        }
+
+        private void SaatLokasiGagal(object sender, EventArgs e)
+        {
+            if (!pengaturan.KotaSudahDiketahui && !sudahDiminta)
+            {
+                sudahDiminta = true;
+                BukaPengaturan();
+            }
+        }
+
         private void SaatJaringanBerubah(object sender, EventArgs e)
         {
             layar.Post(_ => MulaiJedaJaringan(), null);
@@ -326,6 +348,7 @@ namespace PengingatSholat
         private void MulaiJedaJaringan()
         {
             jedaJaringan.Stop();
+            lokasi.Ulangi();
             jedaJaringan.Start();
         }
 
@@ -346,6 +369,7 @@ namespace PengingatSholat
                 SystemEvents.TimeChanged -= SaatPerluCek;
                 jedaJaringan.Dispose();
                 jedaTutup.Dispose();
+                lokasi.Dispose();
                 jendela?.Dispose();
                 pemutar.Dispose();
                 timer.Dispose();

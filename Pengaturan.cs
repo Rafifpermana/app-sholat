@@ -19,7 +19,13 @@ namespace PengingatSholat
         public bool Ingatkan { get; set; } = true;
         public bool JadwalSaatMulai { get; set; }
         public DateTimeOffset? SenyapSampai { get; set; }
-        public string IdKota { get; set; } = "1301";
+        public string IdKota { get; set; }
+        public bool LokasiOtomatis { get; set; } = true;
+
+        public bool KotaSudahDiketahui
+        {
+            get { return !string.IsNullOrEmpty(IdKota); }
+        }
 
         public Kota Kota
         {
@@ -67,6 +73,7 @@ namespace PengingatSholat
             List<string> baris = new List<string>
             {
                 "Kota=" + IdKota,
+                "LokasiOtomatis=" + LokasiOtomatis,
                 "Volume=" + Volume,
                 "SelaluTampil=" + SelaluTampil,
                 "Ingatkan=" + Ingatkan,
@@ -141,6 +148,9 @@ namespace PengingatSholat
         {
             switch (nama)
             {
+                case "LokasiOtomatis":
+                    LokasiOtomatis = Pilihan(nilai, LokasiOtomatis);
+                    break;
                 case "Kota":
                     IdKota = nilai;
                     break;

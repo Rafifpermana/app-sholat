@@ -1,517 +1,517 @@
-0101;Kab. Aceh Barat;7;4.45;96.18
-0102;Kab. Aceh Barat Daya;7;3.79;95.92
-0103;Kab. Aceh Besar;7;5.37;95.53
-0104;Kab. Aceh Jaya;7;4.82;95.67
-0105;Kab. Aceh Selatan;7;3.13;97.45
-0106;Kab. Aceh Singkil;7;2.33;97.67
-0107;Kab. Aceh Tamiang;7;4.27;97.87
-0108;Kab. Aceh Tengah;7;4.33;96.33
-0109;Kab. Aceh Tenggara;7;3.47;97.82
-0110;Kab. Aceh Timur;7;4.62;97.62
-0111;Kab. Aceh Utara;7;4.92;97.00
-0301;Kab. Agam;7;-0.27;100.00
-1901;Kab. Alor;8;-8.25;124.75
-3110;Kota Ambon;9;-3.70;128.18
-0201;Kab. Asahan;7;3.00;99.17
-3301;Kab. Asmat;9;-5.38;138.46
-1701;Kab. Badung;8;-8.58;115.18
-2101;Kab. Balangan;8;-2.36;115.47
-2308;Kota Balikpapan;8;-1.24;116.86
-0119;Kota Banda Aceh;7;5.55;95.32
-1014;Kota Bandar Lampung;7;-5.43;105.26
-1201;Kab. Bandung;7;-7.02;107.53
-1219;Kota Bandung;7;-6.92;107.61
-1202;Kab. Bandung Barat;7;-6.84;107.51
-2801;Kab. Banggai;8;-0.96;122.56
-2802;Kab. Banggai Kepulauan;8;-1.41;123.21
-2803;Kab. Banggai Laut;8;-1.59;123.50
-0901;Kab. Bangka;7;-1.90;105.88
-0902;Kab. Bangka Barat;7;-1.96;105.54
-0903;Kab. Bangka Selatan;7;-2.77;106.33
-0904;Kab. Bangka Tengah;7;-2.42;106.23
-1601;Kab. Bangkalan;7;-7.03;112.75
-1702;Kab. Bangli;8;-8.28;115.33
-2102;Kab. Banjar;8;-3.41;114.85
-1220;Kota Banjar;7;-7.37;108.53
-2112;Kota Banjarbaru;8;-3.44;114.83
-2113;Kota Banjarmasin;8;-3.31;114.59
-1401;Kab. Banjarnegara;7;-7.40;109.76
-2601;Kab. Bantaeng;8;-5.53;119.93
-1501;Kab. Bantul;7;-7.88;110.33
-0801;Kab. Banyuasin;7;-2.88;104.38
-1402;Kab. Banyumas;7;-7.42;109.23
-1602;Kab. Banyuwangi;7;-8.23;114.37
-2103;Kab. Barito Kuala;8;-2.98;114.77
-2201;Kab. Barito Selatan;7;-1.87;114.73
-2202;Kab. Barito Timur;7;-1.93;115.10
-2203;Kab. Barito Utara;7;-0.98;115.10
-2602;Kab. Barru;8;-4.44;119.70
-0506;Kota Batam;7;1.13;104.05
-1403;Kab. Batang;7;-6.91;109.73
-0601;Kab. Batang Hari;7;-1.71;103.26
-1630;Kota Batu;7;-7.87;112.52
-0202;Kab. Batu Bara;7;3.16;99.53
-2716;Kota Bau Bau;8;-5.46;122.61
-1203;Kab. Bekasi;7;-6.37;107.17
-1221;Kota Bekasi;7;-6.23;107.00
-0905;Kab. Belitung;7;-2.87;107.70
-0906;Kab. Belitung Timur;7;-2.90;108.05
-1902;Kab. Belu;8;-9.10;124.90
-0112;Kab. Bener Meriah;7;4.75;97.00
-0401;Kab. Bengkalis;7;1.49;102.08
-2001;Kab. Bengkayang;7;1.07;109.66
-0710;Kota Bengkulu;7;-3.80;102.26
-0701;Kab. Bengkulu Selatan;7;-4.46;102.92
-0702;Kab. Bengkulu Tengah;7;-3.21;102.13
-0703;Kab. Bengkulu Utara;7;-3.33;102.05
-2301;Kab. Berau;8;2.00;117.30
-3302;Kab. Biak Numfor;9;-1.03;136.00
-1801;Kab. Bima;8;-8.57;119.04
-1809;Kota Bima;8;-8.46;118.73
-0226;Kota Binjai;7;3.60;98.49
-0501;Kab. Bintan;7;0.95;104.62
-0113;Kab. Bireuen;7;5.08;96.60
-2912;Kota Bitung;8;1.45;125.20
-1603;Kab. Blitar;7;-8.13;112.25
-1631;Kota Blitar;7;-8.10;112.17
-1404;Kab. Blora;7;-7.07;111.38
-2501;Kab. Boalemo;8;0.65;122.32
-1204;Kab. Bogor;7;-6.48;106.82
-1222;Kota Bogor;7;-6.60;106.80
-1604;Kab. Bojonegoro;7;-7.28;111.80
-2901;Kab. Bolaang Mongondow;8;0.75;124.08
-2902;Kab. Bolaang Mongondow Selatan;8;0.35;123.80
-2903;Kab. Bolaang Mongondow Timur;8;0.77;124.61
-2904;Kab. Bolaang Mongondow Utara;8;0.79;123.42
-2701;Kab. Bombana;8;-4.63;121.82
-1605;Kab. Bondowoso;7;-7.94;113.98
-2603;Kab. Bone;8;-4.54;120.33
-2502;Kab. Bone Bolango;8;0.55;123.20
-2309;Kota Bontang;8;0.13;117.50
-3303;Kab. Boven Digoel;9;-6.00;140.00
-1405;Kab. Boyolali;7;-7.53;110.60
-1406;Kab. Brebes;7;-7.05;108.90
-0313;Kota Bukittinggi;7;-0.31;100.38
-1703;Kab. Buleleng;8;-8.20;114.95
-2604;Kab. Bulukumba;8;-5.42;120.23
-2401;Kab. Bulungan;8;3.00;117.17
-0602;Kab. Bungo;7;-1.52;102.12
-2804;Kab. Buol;8;1.01;121.35
-3101;Kab. Buru;9;-3.26;127.10
-3102;Kab. Buru Selatan;9;-3.84;126.73
-2702;Kab. Buton;8;-5.32;122.58
-2703;Kab. Buton Selatan;8;-5.57;122.70
-2704;Kab. Buton Tengah;8;-5.32;122.33
-2705;Kab. Buton Utara;8;-5.01;122.93
-1205;Kab. Ciamis;7;-7.33;108.35
-1206;Kab. Cianjur;7;-6.82;107.14
-1407;Kab. Cilacap;7;-7.73;109.00
-1105;Kota Cilegon;7;-6.02;106.02
-1223;Kota Cimahi;7;-6.88;107.54
-1207;Kab. Cirebon;7;-6.76;108.48
-1224;Kota Cirebon;7;-6.74;108.55
-0203;Kab. Dairi;7;2.87;98.23
-3304;Kab. Deiyai;9;-4.10;136.44
-0204;Kab. Deli Serdang;7;3.55;98.85
-1408;Kab. Demak;7;-6.88;110.67
-1709;Kota Denpasar;8;-8.67;115.23
-1225;Kota Depok;7;-6.41;106.82
-0302;Kab. Dharmasraya;7;-1.05;101.37
-3305;Kab. Dogiyai;9;-4.06;135.71
-1802;Kab. Dompu;8;-8.53;118.47
-2805;Kab. Donggala;8;-0.69;119.73
-0411;Kota Dumai;7;1.67;101.45
-0802;Kab. Empat Lawang;7;-3.75;103.00
-1903;Kab. Ende;8;-8.84;121.66
-2605;Kab. Enrekang;8;-3.50;119.87
-3401;Kab. Fakfak;9;-2.92;132.30
-1904;Kab. Flores Timur;8;-8.34;122.99
-1208;Kab. Garut;7;-7.20;107.89
-0114;Kab. Gayo Lues;7;4.00;97.00
-1704;Kab. Gianyar;8;-8.47;115.28
-2503;Kab. Gorontalo;8;0.57;122.23
-2506;Kota Gorontalo;8;0.54;123.06
-2504;Kab. Gorontalo Utara;8;0.79;122.87
-2606;Kab. Gowa;8;-5.33;119.67
-1606;Kab. Gresik;7;-7.19;112.55
-1409;Kab. Grobogan;7;-7.03;110.92
-2204;Kab. Gunung Mas;7;-0.95;113.50
-1502;Kab. Gunungkidul;7;-7.96;110.60
-0227;Kota Gunungsitoli;7;1.12;97.57
-3201;Kab. Halmahera Barat;9;1.42;127.55
-3204;Kab. Halmahera Selatan;9;-0.40;127.91
-3202;Kab. Halmahera Tengah;9;0.48;128.25
-3206;Kab. Halmahera Timur;9;1.34;128.49
-3203;Kab. Halmahera Utara;9;1.73;128.01
-2104;Kab. Hulu Sungai Selatan;8;-2.79;115.27
-2105;Kab. Hulu Sungai Tengah;8;-2.58;115.39
-2106;Kab. Hulu Sungai Utara;8;-2.42;115.25
-0205;Kab. Humbang Hasundutan;7;2.27;98.50
-0402;Kab. Indragiri Hilir;7;-0.32;103.16
-0403;Kab. Indragiri Hulu;7;-0.55;102.32
-1209;Kab. Indramayu;7;-6.33;108.32
-3306;Kab. Intan Jaya;9;-3.41;136.71
-1301;Kota Jakarta;7;-6.20;106.82
-0610;Kota Jambi;7;-1.63;103.61
-3307;Kab. Jayapura;9;-3.00;139.95
-3329;Kota Jayapura;9;-2.54;140.70
-3308;Kab. Jayawijaya;9;-4.08;139.08
-1607;Kab. Jember;7;-8.17;113.70
-1705;Kab. Jembrana;8;-8.30;114.67
-2607;Kab. Jeneponto;8;-5.63;119.73
-1410;Kab. Jepara;7;-6.53;110.67
-1608;Kab. Jombang;7;-7.47;112.23
-3402;Kab. Kaimana;9;-3.66;133.77
-0404;Kab. Kampar;7;0.31;101.02
-2205;Kab. Kapuas;7;-3.00;114.38
-2002;Kab. Kapuas Hulu;7;0.82;112.77
-1411;Kab. Karanganyar;7;-7.60;110.95
-1706;Kab. Karangasem;8;-8.37;115.52
-1210;Kab. Karawang;7;-6.31;107.30
-0502;Kab. Karimun;7;0.81;103.42
-0206;Kab. Karo;7;3.12;98.30
-2206;Kab. Katingan;7;-2.07;113.40
-0704;Kab. Kaur;7;-4.59;103.42
-2003;Kab. Kayong Utara;7;-1.44;110.80
-1412;Kab. Kebumen;7;-7.63;109.57
-1609;Kab. Kediri;7;-7.83;112.17
-1632;Kota Kediri;7;-7.81;112.00
-3309;Kab. Keerom;9;-2.88;140.74
-1413;Kab. Kendal;7;-7.03;110.17
-2717;Kota Kendari;8;-3.97;122.59
-0705;Kab. Kepahiang;7;-3.60;102.56
-0503;Kab. Kepulauan Anambas;7;3.00;106.00
-3103;Kab. Kepulauan Aru;9;-6.20;134.50
-0303;Kab. Kepulauan Mentawai;7;-2.18;99.65
-0405;Kab. Kepulauan Meranti;7;0.97;102.70
-2905;Kab. Kepulauan Sangihe;8;3.00;125.50
-2608;Kab. Kepulauan Selayar;8;-6.82;120.80
-1302;Kab. Kepulauan Seribu;7;-5.75;106.61
-2906;Kab. Kepulauan Siau Tagulandang Biaro;8;2.35;125.42
-3205;Kab. Kepulauan Sula;9;-1.85;125.31
-2907;Kab. Kepulauan Talaud;8;4.31;126.78
-3107;Kab. Kepulauan Tanimbar;9;-7.98;131.30
-3310;Kab. Kepulauan Yapen;9;-1.79;136.28
-0603;Kab. Kerinci;7;-1.94;101.34
-2004;Kab. Ketapang;7;-1.58;110.50
-1414;Kab. Klaten;7;-7.68;110.62
-1707;Kab. Klungkung;8;-8.54;115.40
-2706;Kab. Kolaka;8;-4.05;121.62
-2707;Kab. Kolaka Timur;8;-4.02;121.86
-2708;Kab. Kolaka Utara;8;-3.34;121.04
-2709;Kab. Konawe;8;-3.92;122.09
-2710;Kab. Konawe Kepulauan;8;-4.12;123.10
-2711;Kab. Konawe Selatan;8;-3.41;122.02
-2712;Kab. Konawe Utara;8;-3.41;122.02
-2107;Kab. Kotabaru;8;-3.00;116.00
-2913;Kota Kotamobagu;8;0.73;124.32
-2207;Kab. Kotawaringin Barat;7;-2.40;111.73
-2208;Kab. Kotawaringin Timur;7;-2.08;112.75
-0406;Kab. Kuantan Singingi;7;-0.48;101.46
-2005;Kab. Kubu Raya;7;0.02;109.34
-1415;Kab. Kudus;7;-6.80;110.87
-1503;Kab. Kulon Progo;7;-7.86;110.16
-1211;Kab. Kuningan;7;-6.98;108.48
-1905;Kab. Kupang;8;-10.16;123.59
-1922;Kota Kupang;8;-10.16;123.58
-2302;Kab. Kutai Barat;8;-0.51;115.78
-2303;Kab. Kutai Kartanegara;8;-0.44;116.98
-2304;Kab. Kutai Timur;8;1.04;117.83
-0207;Kab. Labuhanbatu;7;2.27;100.10
-0208;Kab. Labuhanbatu Selatan;7;1.98;100.10
-0209;Kab. Labuhanbatu Utara;7;2.33;99.64
-0803;Kab. Lahat;7;-3.79;103.54
-2209;Kab. Lamandau;7;-1.84;111.29
-1610;Kab. Lamongan;7;-7.12;112.42
-1004;Kab. Lampung Barat;7;-5.15;104.19
-1003;Kab. Lampung Selatan;7;-5.56;105.55
-1001;Kab. Lampung Tengah;7;-4.87;105.27
-1005;Kab. Lampung Timur;7;-5.10;105.68
-1002;Kab. Lampung Utara;7;-4.82;104.80
-2006;Kab. Landak;7;0.42;109.76
-0210;Kab. Langkat;7;3.77;98.22
-0120;Kota Langsa;7;4.47;97.95
-3311;Kab. Lanny Jaya;9;-3.91;138.29
-0512;Pulau Laut (Natuna);7;4.70;107.98
-1101;Kab. Lebak;7;-6.65;106.22
-0706;Kab. Lebong;7;-3.24;102.33
-1906;Kab. Lembata;8;-8.41;123.55
-0121;Kota Lhokseumawe;7;5.18;97.15
-0304;Kab. Lima Puluh Kota;7;-0.02;100.59
-0504;Kab. Lingga;7;-0.27;104.48
-1803;Kab. Lombok Barat;8;-8.72;116.12
-1804;Kab. Lombok Tengah;8;-8.70;116.27
-1805;Kab. Lombok Timur;8;-8.65;116.53
-1806;Kab. Lombok Utara;8;-8.35;116.15
-0814;Kota Lubuk Linggau;7;-3.30;102.86
-1611;Kab. Lumajang;7;-8.13;113.22
-2609;Kab. Luwu;8;-3.35;120.22
-2610;Kab. Luwu Timur;8;-2.53;121.12
-2611;Kab. Luwu Utara;8;-2.60;120.25
-1612;Kab. Madiun;7;-7.62;111.65
-1633;Kota Madiun;7;-7.63;111.52
-1416;Kab. Magelang;7;-7.66;110.27
-1430;Kota Magelang;7;-7.47;110.22
-1613;Kab. Magetan;7;-7.65;111.37
-2305;Kab. Mahakam Ulu;8;0.50;115.28
-1212;Kab. Majalengka;7;-6.84;108.23
-3001;Kab. Majene;8;-3.55;118.96
-2622;Kota Makassar;8;-5.13;119.41
-1907;Kab. Malaka;8;-9.57;124.91
-1614;Kab. Malang;7;-7.98;112.63
-1634;Kota Malang;7;-7.97;112.63
-2402;Kab. Malinau;8;2.45;115.68
-3104;Kab. Maluku Barat Daya;9;-8.17;127.79
-3105;Kab. Maluku Tengah;9;-3.30;128.96
-3106;Kab. Maluku Tenggara;9;-5.66;132.74
-3002;Kab. Mamasa;8;-3.11;119.38
-3312;Kab. Mamberamo Raya;9;-2.24;137.78
-3313;Kab. Mamberamo Tengah;9;-3.88;139.17
-3003;Kab. Mamuju;8;-2.68;118.90
-3004;Kab. Mamuju Tengah;8;-2.09;119.49
-2914;Kota Manado;8;1.49;124.84
-0211;Kab. Mandailing Natal;7;0.78;99.25
-1908;Kab. Manggarai;8;-8.61;120.46
-1909;Kab. Manggarai Barat;8;-8.64;119.88
-1910;Kab. Manggarai Timur;8;-8.75;120.61
-3403;Kab. Manokwari;9;-0.86;134.06
-3404;Kab. Manokwari Selatan;9;-1.08;133.97
-3314;Kab. Mappi;9;-6.50;139.34
-2612;Kab. Maros;8;-5.02;119.57
-1810;Kota Mataram;8;-8.58;116.12
-3405;Kab. Maybrat;9;-1.22;132.35
-0228;Kota Medan;7;3.59;98.67
-2007;Kab. Melawi;7;-0.34;111.70
-2008;Kab. Mempawah;7;0.25;109.17
-0604;Kab. Merangin;7;-2.07;102.13
-3315;Kab. Merauke;9;-7.67;139.67
-1006;Kab. Mesuji;7;-4.04;105.40
-1015;Kota Metro;7;-5.12;105.30
-0511;Pulau Midai (Natuna);7;3.00;107.78
-3316;Kab. Mimika;9;-4.54;136.57
-2908;Kab. Minahasa;8;1.25;124.83
-2909;Kab. Minahasa Selatan;8;0.58;124.30
-2910;Kab. Minahasa Tenggara;8;1.06;124.79
-2911;Kab. Minahasa Utara;8;1.40;124.96
-1615;Kab. Mojokerto;7;-7.55;112.50
-1635;Kota Mojokerto;7;-7.47;112.43
-2806;Kab. Morowali;8;-2.82;121.86
-2807;Kab. Morowali Utara;8;-1.72;121.25
-0804;Kab. Muara Enim;7;-4.23;103.61
-0605;Kab. Muaro Jambi;7;-1.45;103.52
-0707;Kab. Mukomuko;7;-2.55;101.10
-2713;Kab. Muna;8;-4.84;122.65
-2714;Kab. Muna Barat;8;-4.83;122.48
-2210;Kab. Murung Raya;7;-1.41;115.13
-0805;Kab. Musi Banyuasin;7;-2.89;103.81
-0806;Kab. Musi Rawas;7;-3.08;103.20
-0807;Kab. Musi Rawas Utara;7;-2.74;102.90
-3317;Kab. Nabire;9;-3.54;135.56
-0115;Kab. Nagan Raya;7;4.17;96.32
-1912;Kab. Nagekeo;8;-8.87;121.21
-0505;Kab. Natuna;7;4.00;108.25
-3318;Kab. Nduga;9;-4.45;138.10
-1911;Kab. Ngada;8;-8.67;121.00
-1616;Kab. Nganjuk;7;-7.60;111.93
-1617;Kab. Ngawi;7;-7.46;111.30
-0212;Kab. Nias;7;1.03;97.77
-0213;Kab. Nias Barat;7;1.06;97.59
-0214;Kab. Nias Selatan;7;0.58;97.78
-0215;Kab. Nias Utara;7;1.39;97.36
-2403;Kab. Nunukan;8;4.13;116.70
-0808;Kab. Ogan Ilir;7;-3.43;104.63
-0809;Kab. Ogan Komering Ilir;7;-3.37;105.37
-0810;Kab. Ogan Komering Ulu;7;-4.13;104.03
-0811;Kab. Ogan Komering Ulu Selatan;7;-4.66;104.01
-0812;Kab. Ogan Komering Ulu Timur;7;-3.86;104.75
-1618;Kab. Pacitan;7;-8.13;111.17
-0314;Kota Padang;7;-0.96;100.36
-0216;Kab. Padang Lawas;7;1.13;99.81
-0217;Kab. Padang Lawas Utara;7;1.46;99.67
-0315;Kota Padang Panjang;7;-0.46;100.40
-0305;Kab. Padang Pariaman;7;-0.60;100.28
-0229;Kota Padangsidimpuan;7;1.37;99.27
-0815;Kota Pagar Alam;7;-4.02;103.25
-0218;Kab. Pakpak Bharat;7;2.57;98.28
-2214;Kota Palangka Raya;7;-2.21;113.92
-0816;Kota Palembang;7;-2.98;104.76
-2623;Kota Palopo;8;-3.00;120.20
-2813;Kota Palu;8;-0.90;119.86
-1619;Kab. Pamekasan;7;-7.07;113.50
-1102;Kab. Pandeglang;7;-6.31;106.10
-1213;Kab. Pangandaran;7;-7.70;108.49
-2613;Kab. Pangkajene dan Kepulauan;8;-4.75;119.50
-0907;Kota Pangkal Pinang;7;-2.10;106.10
-3319;Kab. Paniai;9;-3.90;136.60
-2624;Kota Parepare;8;-4.02;119.62
-0316;Kota Pariaman;7;-0.63;100.12
-2808;Kab. Parigi Moutong;8;0.34;120.18
-0306;Kab. Pasaman;7;0.17;100.12
-0307;Kab. Pasaman Barat;7;0.28;99.52
-3005;Kab. Pasangkayu;8;-1.32;119.38
-2306;Kab. Paser;8;-1.44;116.24
-1620;Kab. Pasuruan;7;-7.73;112.83
-1636;Kota Pasuruan;7;-7.64;112.91
-1417;Kab. Pati;7;-6.77;111.10
-0317;Kota Payakumbuh;7;-0.22;100.63
-3406;Kab. Pegunungan Arfak;9;-0.94;133.90
-3320;Kab. Pegunungan Bintang;9;-4.52;140.30
-0509;Pulau Pekajang (Lingga);7;-1.17;105.27
-1418;Kab. Pekalongan;7;-6.88;109.67
-1431;Kota Pekalongan;7;-6.89;109.68
-0412;Kota Pekanbaru;7;0.53;101.45
-0407;Kab. Pelalawan;7;0.21;102.19
-1419;Kab. Pemalang;7;-7.03;109.40
-0230;Kota Pematang Siantar;7;2.96;99.06
-2307;Kab. Penajam Paser Utara;8;-1.29;116.51
-0813;Kab. Penukal Abab Lematang Ilir;7;-3.21;104.09
-1007;Kab. Pesawaran;7;-5.43;105.18
-1008;Kab. Pesisir Barat;7;-5.19;103.94
-0308;Kab. Pesisir Selatan;7;-1.35;100.57
-0116;Kab. Pidie;7;5.08;96.11
-0117;Kab. Pidie Jaya;7;5.15;96.22
-2614;Kab. Pinrang;8;-3.78;119.63
-2505;Kab. Pohuwato;8;0.71;121.60
-3006;Kab. Polewali Mandar;8;-3.41;119.33
-1621;Kab. Ponorogo;7;-7.87;111.46
-2013;Kota Pontianak;7;-0.08;109.37
-2809;Kab. Poso;8;-1.40;120.75
-0817;Kota Prabumulih;7;-3.43;104.24
-1009;Kab. Pringsewu;7;-5.42;104.93
-1622;Kab. Probolinggo;7;-7.74;113.47
-1637;Kota Probolinggo;7;-7.75;113.22
-2211;Kab. Pulang Pisau;7;-3.12;113.86
-3207;Kab. Pulau Morotai;9;2.30;128.40
-3208;Kab. Pulau Taliabu;9;-1.80;124.80
-3321;Kab. Puncak;9;-4.14;137.10
-3322;Kab. Puncak Jaya;9;-3.51;137.87
-1420;Kab. Purbalingga;7;-7.28;109.35
-1214;Kab. Purwakarta;7;-6.54;107.44
-1421;Kab. Purworejo;7;-7.72;110.02
-3407;Kab. Raja Ampat;9;-0.50;130.00
-0708;Kab. Rejang Lebong;7;-3.43;102.72
-1422;Kab. Rembang;7;-6.72;111.35
-0408;Kab. Rokan Hilir;7;2.17;100.83
-0409;Kab. Rokan Hulu;7;0.93;100.50
-1913;Kab. Rote Ndao;8;-10.47;123.38
-0122;Kota Sabang;7;5.89;95.32
-1914;Kab. Sabu Raijua;8;-10.56;121.79
-1432;Kota Salatiga;7;-7.34;110.50
-2310;Kota Samarinda;8;-0.50;117.15
-2009;Kab. Sambas;7;1.42;109.33
-0219;Kab. Samosir;7;2.64;98.72
-1623;Kab. Sampang;7;-7.05;113.25
-2010;Kab. Sanggau;7;0.12;110.60
-3323;Kab. Sarmi;9;-2.42;139.08
-0606;Kab. Sarolangun;7;-2.30;102.65
-0318;Kota Sawahlunto;7;-0.68;100.78
-2011;Kab. Sekadau;7;0.03;110.95
-0709;Kab. Seluma;7;-3.97;102.47
-1423;Kab. Semarang;7;-7.27;110.34
-1433;Kota Semarang;7;-6.99;110.42
-3108;Kab. Seram Bagian Barat;9;-3.07;128.20
-3109;Kab. Seram Bagian Timur;9;-3.10;130.49
-1103;Kab. Serang;7;-6.15;106.00
-1106;Kota Serang;7;-6.12;106.15
-0510;Pulau Serasan (Natuna);7;2.51;109.04
-0220;Kab. Serdang Bedagai;7;3.37;99.03
-2213;Kab. Seruyan;7;-2.33;112.25
-0410;Kab. Siak;7;0.97;102.01
-0231;Kota Sibolga;7;1.74;98.78
-2615;Kab. Sidenreng Rappang;8;-3.93;119.80
-1624;Kab. Sidoarjo;7;-7.45;112.72
-2810;Kab. Sigi;8;-1.39;119.97
-0309;Kab. Sijunjung;7;-0.70;100.98
-1915;Kab. Sikka;8;-8.62;122.21
-0221;Kab. Simalungun;7;2.90;99.00
-0118;Kab. Simeulue;7;2.62;96.08
-2014;Kota Singkawang;7;0.90;108.98
-2616;Kab. Sinjai;8;-5.20;120.15
-2012;Kab. Sintang;7;-0.08;112.08
-1625;Kab. Situbondo;7;-7.72;114.05
-1504;Kab. Sleman;7;-7.68;110.32
-3211;Kota Sofifi;9;0.74;127.56
-0310;Kab. Solok;7;-0.97;100.82
-0319;Kota Solok;7;-0.79;100.65
-0311;Kab. Solok Selatan;7;-1.23;101.42
-2617;Kab. Soppeng;8;-4.35;119.88
-3408;Kab. Sorong;9;-1.10;131.52
-3413;Kota Sorong;9;-0.88;131.26
-3409;Kab. Sorong Selatan;9;-1.50;132.29
-1424;Kab. Sragen;7;-7.41;110.94
-1215;Kab. Subang;7;-6.57;107.76
-0123;Kota Subulussalam;7;2.64;98.00
-1216;Kab. Sukabumi;7;-6.99;106.55
-1226;Kota Sukabumi;7;-6.93;106.92
-2212;Kab. Sukamara;7;-2.63;111.24
-1425;Kab. Sukoharjo;7;-7.68;110.83
-1916;Kab. Sumba Barat;8;-9.57;119.45
-1917;Kab. Sumba Barat Daya;8;-9.56;119.09
-1918;Kab. Sumba Tengah;8;-9.63;119.62
-1919;Kab. Sumba Timur;8;-9.88;120.25
-1807;Kab. Sumbawa;8;-8.74;117.67
-1808;Kab. Sumbawa Barat;8;-8.79;116.93
-1217;Kab. Sumedang;7;-6.85;107.92
-1626;Kab. Sumenep;7;-7.02;113.87
-0611;Kota Sungai Penuh;7;-2.06;101.40
-3324;Kab. Supiori;9;-0.73;135.58
-1638;Kota Surabaya;7;-7.25;112.74
-1434;Kota Surakarta;7;-7.57;110.82
-2108;Kab. Tabalong;8;-2.16;115.38
-1708;Kab. Tabanan;8;-8.55;115.12
-2618;Kab. Takalar;8;-5.42;119.58
-0508;Pulau Tambelan (Bintan);7;1.00;107.56
-3410;Kab. Tambrauw;9;-0.61;132.49
-2404;Kab. Tana Tidung;8;3.55;117.25
-2619;Kab. Tana Toraja;8;-3.17;119.75
-2109;Kab. Tanah Bumbu;8;-3.48;115.95
-0312;Kab. Tanah Datar;7;-0.45;100.58
-2110;Kab. Tanah Laut;8;-3.80;114.78
-1104;Kab. Tangerang;7;-6.20;106.49
-1107;Kota Tangerang;7;-6.17;106.64
-1108;Kota Tangerang Selatan;7;-6.29;106.72
-1012;Kab. Tanggamus;7;-5.48;104.68
-0232;Kota Tanjung Balai;7;2.97;99.80
-0607;Kab. Tanjung Jabung Barat;7;-0.83;103.46
-0608;Kab. Tanjung Jabung Timur;7;-1.13;103.62
-0507;Kota Tanjungpinang;7;0.92;104.46
-0222;Kab. Tapanuli Selatan;7;1.52;99.30
-0223;Kab. Tapanuli Tengah;7;1.90;98.67
-0224;Kab. Tapanuli Utara;7;2.00;99.07
-2111;Kab. Tapin;8;-2.93;115.16
-2405;Kota Tarakan;8;3.30;117.63
-1218;Kab. Tasikmalaya;7;-7.37;108.10
-1227;Kota Tasikmalaya;7;-7.33;108.22
-0233;Kota Tebing Tinggi;7;3.33;99.16
-0609;Kab. Tebo;7;-1.38;102.32
-1426;Kab. Tegal;7;-6.87;109.15
-1435;Kota Tegal;7;-6.87;109.14
-3411;Kab. Teluk Bintuni;9;-1.88;133.33
-3412;Kab. Teluk Wondama;9;-2.70;134.50
-1427;Kab. Temanggung;7;-7.30;110.17
-3209;Kota Ternate;9;0.78;127.37
-3210;Kota Tidore Kepulauan;9;0.61;127.57
-1920;Kab. Timor Tengah Selatan;8;-9.47;124.80
-1921;Kab. Timor Tengah Utara;8;-9.45;124.48
-0225;Kab. Toba;7;2.40;99.22
-2811;Kab. Tojo Una-Una;8;-0.88;121.63
-2812;Kab. Toli-Toli;8;1.04;120.82
-3325;Kab. Tolikara;9;-3.47;138.62
-2915;Kota Tomohon;8;1.32;124.82
-2620;Kab. Toraja Utara;8;-2.93;119.79
-1627;Kab. Trenggalek;7;-8.05;111.72
-3111;Kota Tual;9;-5.64;132.74
-1628;Kab. Tuban;7;-6.88;112.05
-1010;Kab. Tulang Bawang;7;-4.21;105.58
-1011;Kab. Tulang Bawang Barat;7;-4.44;105.04
-1629;Kab. Tulungagung;7;-8.07;111.90
-2621;Kab. Wajo;8;-4.13;120.03
-2715;Kab. Wakatobi;8;-5.32;123.59
-3326;Kab. Waropen;9;-2.29;137.02
-1013;Kab. Way Kanan;7;-4.45;104.53
-1428;Kab. Wonogiri;7;-7.92;111.00
-1429;Kab. Wonosobo;7;-7.36;109.93
-3327;Kab. Yahukimo;9;-4.89;139.52
-3328;Kab. Yalimo;9;-3.79;139.45
-3330;Kab. Yapen Waropen;9;-1.88;136.24
-1505;Kota Yogyakarta;7;-7.80;110.39
+0101;Kab. Aceh Barat;7;4.45;96.18;Q5778
+0102;Kab. Aceh Barat Daya;7;3.79;95.92;Q5775
+0103;Kab. Aceh Besar;7;5.37;95.53;Q5662
+0104;Kab. Aceh Jaya;7;4.82;95.67;Q5667
+0105;Kab. Aceh Selatan;7;3.13;97.45;Q5759
+0106;Kab. Aceh Singkil;7;2.33;97.67;Q5672
+0107;Kab. Aceh Tamiang;7;4.27;97.87;Q5678
+0108;Kab. Aceh Tengah;7;4.33;96.33;Q5675
+0109;Kab. Aceh Tenggara;7;3.47;97.82;Q5763
+0110;Kab. Aceh Timur;7;4.62;97.62;Q5674
+0111;Kab. Aceh Utara;7;4.92;97.00;Q5750
+0301;Kab. Agam;7;-0.27;100.00;Q6019
+1901;Kab. Alor;8;-8.25;124.75;Q14131
+3110;Kota Ambon;9;-3.70;128.18;Q18970
+0201;Kab. Asahan;7;3.00;99.17;Q1795
+3301;Kab. Asmat;9;-5.38;138.46;Q27228
+1701;Kab. Badung;8;-8.58;115.18;Q11482
+2101;Kab. Balangan;8;-2.36;115.47;Q14170
+2308;Kota Balikpapan;8;-1.24;116.86;Q14492
+0119;Kota Banda Aceh;7;5.55;95.32;Q5779
+1014;Kota Bandar Lampung;7;-5.43;105.26;Q8156
+1201;Kab. Bandung;7;-7.02;107.53;Q10332
+1219;Kota Bandung;7;-6.92;107.61;Q10389
+1202;Kab. Bandung Barat;7;-6.84;107.51;Q10388
+2801;Kab. Banggai;8;-0.96;122.56;Q15810
+2802;Kab. Banggai Kepulauan;8;-1.41;123.21;Q15812
+2803;Kab. Banggai Laut;8;-1.59;123.50;Q12488339
+0901;Kab. Bangka;7;-1.90;105.88;Q8163
+0902;Kab. Bangka Barat;7;-1.96;105.54;Q8176
+0903;Kab. Bangka Selatan;7;-2.77;106.33;Q8173
+0904;Kab. Bangka Tengah;7;-2.42;106.23;Q8166
+1601;Kab. Bangkalan;7;-7.03;112.75;Q11066
+1702;Kab. Bangli;8;-8.28;115.33;Q11491
+2102;Kab. Banjar;8;-3.41;114.85;Q14171
+1220;Kota Banjar;7;-7.37;108.53;Q10391
+2112;Kota Banjarbaru;8;-3.44;114.83;Q14181
+2113;Kota Banjarmasin;8;-3.31;114.59;Q14182
+1401;Kab. Banjarnegara;7;-7.40;109.76;Q10604
+2601;Kab. Bantaeng;8;-5.53;119.93;Q14590
+1501;Kab. Bantul;7;-7.88;110.33;Q11477
+0801;Kab. Banyuasin;7;-2.88;104.38;Q8107
+1402;Kab. Banyumas;7;-7.42;109.23;Q10605
+1602;Kab. Banyuwangi;7;-8.23;114.37;Q11067
+2103;Kab. Barito Kuala;8;-2.98;114.77;Q14172
+2201;Kab. Barito Selatan;7;-1.87;114.73;Q14391
+2202;Kab. Barito Timur;7;-1.93;115.10;Q14190
+2203;Kab. Barito Utara;7;-0.98;115.10;Q14209
+2602;Kab. Barru;8;-4.44;119.70;Q14593
+0506;Kota Batam;7;1.13;104.05;Q10103
+1403;Kab. Batang;7;-6.91;109.73;Q10607
+0601;Kab. Batang Hari;7;-1.71;103.26;Q7370
+1630;Kota Batu;7;-7.87;112.52;Q11434
+0202;Kab. Batu Bara;7;3.16;99.53;Q5797
+2716;Kota Bau Bau;8;-5.46;122.61;Q15378
+1203;Kab. Bekasi;7;-6.37;107.17;Q10340
+1221;Kota Bekasi;7;-6.23;107.00;Q10392
+0905;Kab. Belitung;7;-2.87;107.70;Q8164
+0906;Kab. Belitung Timur;7;-2.90;108.05;Q8169
+1902;Kab. Belu;8;-9.10;124.90;Q14133
+0112;Kab. Bener Meriah;7;4.75;97.00;Q5719
+0401;Kab. Bengkalis;7;1.49;102.08;Q7594
+2001;Kab. Bengkayang;7;1.07;109.66;Q14156
+0710;Kota Bengkulu;7;-3.80;102.26;Q8042
+0701;Kab. Bengkulu Selatan;7;-4.46;102.92;Q8040
+0702;Kab. Bengkulu Tengah;7;-3.21;102.13;Q7796
+0703;Kab. Bengkulu Utara;7;-3.33;102.05;Q8034
+2301;Kab. Berau;8;2.00;117.30;Q14395
+3302;Kab. Biak Numfor;9;-1.03;136.00;Q27246
+1801;Kab. Bima;8;-8.57;119.04;Q14114
+1809;Kota Bima;8;-8.46;118.73;Q14128
+0226;Kota Binjai;7;3.60;98.49;Q5954
+0501;Kab. Bintan;7;0.95;104.62;Q10097
+0113;Kab. Bireuen;7;5.08;96.60;Q5722
+2912;Kota Bitung;8;1.45;125.20;Q15845
+1603;Kab. Blitar;7;-8.13;112.25;Q11069
+1631;Kota Blitar;7;-8.10;112.17;Q11441
+1404;Kab. Blora;7;-7.07;111.38;Q10608
+2501;Kab. Boalemo;8;0.65;122.32;Q14508
+1204;Kab. Bogor;7;-6.48;106.82;Q10363
+1222;Kota Bogor;7;-6.60;106.80;Q10393
+1604;Kab. Bojonegoro;7;-7.28;111.80;Q11071
+2901;Kab. Bolaang Mongondow;8;0.75;124.08;Q15833
+2902;Kab. Bolaang Mongondow Selatan;8;0.35;123.80;Q15841
+2903;Kab. Bolaang Mongondow Timur;8;0.77;124.61;Q15834
+2904;Kab. Bolaang Mongondow Utara;8;0.79;123.42;Q15837
+2701;Kab. Bombana;8;-4.63;121.82;Q15356
+1605;Kab. Bondowoso;7;-7.94;113.98;Q11076
+2603;Kab. Bone;8;-4.54;120.33;Q14595
+2502;Kab. Bone Bolango;8;0.55;123.20;Q14519
+2309;Kota Bontang;8;0.13;117.50;Q14495
+3303;Kab. Boven Digoel;9;-6.00;140.00;Q27262
+1405;Kab. Boyolali;7;-7.53;110.60;Q10609
+1406;Kab. Brebes;7;-7.05;108.90;Q10610
+0313;Kota Bukittinggi;7;-0.31;100.38;Q7248
+1703;Kab. Buleleng;8;-8.20;114.95;Q11495
+2604;Kab. Bulukumba;8;-5.42;120.23;Q14596
+2401;Kab. Bulungan;8;3.00;117.17;Q14404
+0602;Kab. Bungo;7;-1.52;102.12;Q7373
+2804;Kab. Buol;8;1.01;121.35;Q15813
+3101;Kab. Buru;9;-3.26;127.10;Q16564
+3102;Kab. Buru Selatan;9;-3.84;126.73;Q16583
+2702;Kab. Buton;8;-5.32;122.58;Q15357
+2703;Kab. Buton Selatan;8;-5.57;122.70;Q19745612
+2704;Kab. Buton Tengah;8;-5.32;122.33;Q19745487
+2705;Kab. Buton Utara;8;-5.01;122.93;Q15366
+1205;Kab. Ciamis;7;-7.33;108.35;
+1206;Kab. Cianjur;7;-6.82;107.14;Q10367
+1407;Kab. Cilacap;7;-7.73;109.00;Q10612
+1105;Kota Cilegon;7;-6.02;106.02;Q10124
+1223;Kota Cimahi;7;-6.88;107.54;Q10394
+1207;Kab. Cirebon;7;-6.76;108.48;Q10368
+1224;Kota Cirebon;7;-6.74;108.55;Q10395
+0203;Kab. Dairi;7;2.87;98.23;Q5801
+3304;Kab. Deiyai;9;-4.10;136.44;Q27386
+0204;Kab. Deli Serdang;7;3.55;98.85;Q5804
+1408;Kab. Demak;7;-6.88;110.67;Q10613
+1709;Kota Denpasar;8;-8.67;115.23;Q11506
+1225;Kota Depok;7;-6.41;106.82;Q10396
+0302;Kab. Dharmasraya;7;-1.05;101.37;Q6024
+3305;Kab. Dogiyai;9;-4.06;135.71;Q27413
+1802;Kab. Dompu;8;-8.53;118.47;Q14117
+2805;Kab. Donggala;8;-0.69;119.73;Q15814
+0411;Kota Dumai;7;1.67;101.45;Q7782
+0802;Kab. Empat Lawang;7;-3.75;103.00;Q8112
+1903;Kab. Ende;8;-8.84;121.66;Q14140
+2605;Kab. Enrekang;8;-3.50;119.87;Q14599
+3401;Kab. Fakfak;9;-2.92;132.30;Q26727
+1904;Kab. Flores Timur;8;-8.34;122.99;Q14136
+1208;Kab. Garut;7;-7.20;107.89;Q10371
+0114;Kab. Gayo Lues;7;4.00;97.00;Q5666
+1704;Kab. Gianyar;8;-8.47;115.28;Q11496
+2503;Kab. Gorontalo;8;0.62;122.98;Q14521
+2506;Kota Gorontalo;8;0.54;123.06;Q14525
+2504;Kab. Gorontalo Utara;8;0.79;122.87;Q14522
+2606;Kab. Gowa;8;-5.33;119.67;Q14601
+1606;Kab. Gresik;7;-7.19;112.55;Q11077
+1409;Kab. Grobogan;7;-7.03;110.92;Q10614
+2204;Kab. Gunung Mas;7;-0.95;113.50;Q14192
+1502;Kab. Gunungkidul;7;-7.96;110.60;Q11478
+0227;Kota Gunungsitoli;7;1.12;97.57;Q5967
+3201;Kab. Halmahera Barat;9;1.42;127.55;Q19150
+3204;Kab. Halmahera Selatan;9;-0.40;127.91;Q19148
+3202;Kab. Halmahera Tengah;9;0.48;128.25;Q19144
+3206;Kab. Halmahera Timur;9;1.34;128.49;Q19145
+3203;Kab. Halmahera Utara;9;1.73;128.01;Q19147
+2104;Kab. Hulu Sungai Selatan;8;-2.79;115.27;Q14176
+2105;Kab. Hulu Sungai Tengah;8;-2.58;115.39;Q14173
+2106;Kab. Hulu Sungai Utara;8;-2.42;115.25;Q14175
+0205;Kab. Humbang Hasundutan;7;2.27;98.50;Q5808
+0402;Kab. Indragiri Hilir;7;-0.32;103.16;Q7599
+0403;Kab. Indragiri Hulu;7;-0.55;102.32;Q7605
+1209;Kab. Indramayu;7;-6.33;108.32;Q10374
+3306;Kab. Intan Jaya;9;-3.41;136.71;Q27458
+1301;Kota Jakarta;7;-6.20;106.82;Q3630
+0610;Kota Jambi;7;-1.63;103.61;Q7578
+3307;Kab. Jayapura;9;-3.00;139.95;Q27477
+3329;Kota Jayapura;9;-2.54;140.70;Q27860
+3308;Kab. Jayawijaya;9;-4.08;139.08;Q27529
+1607;Kab. Jember;7;-8.17;113.70;Q11080
+1705;Kab. Jembrana;8;-8.30;114.67;Q11499
+2607;Kab. Jeneponto;8;-5.63;119.73;Q14602
+1410;Kab. Jepara;7;-6.53;110.67;Q10615
+1608;Kab. Jombang;7;-7.47;112.23;Q11082
+3402;Kab. Kaimana;9;-3.66;133.77;Q26739
+0404;Kab. Kampar;7;0.31;101.02;Q7613
+2205;Kab. Kapuas;7;-3.00;114.38;Q14193
+2002;Kab. Kapuas Hulu;7;0.82;112.77;Q14157
+1411;Kab. Karanganyar;7;-7.60;110.95;Q10616
+1706;Kab. Karangasem;8;-8.37;115.52;Q11501
+1210;Kab. Karawang;7;-6.31;107.30;Q10375
+0502;Kab. Karimun;7;0.81;103.42;Q10098
+0206;Kab. Karo;7;3.12;98.30;Q5810
+2206;Kab. Katingan;7;-2.07;113.40;Q4201892
+0704;Kab. Kaur;7;-4.59;103.42;Q3182322
+2003;Kab. Kayong Utara;7;-1.44;110.80;Q14158
+1412;Kab. Kebumen;7;-7.63;109.57;Q10617
+1609;Kab. Kediri;7;-7.83;112.17;Q11084
+1632;Kota Kediri;7;-7.81;112.00;Q11443
+3309;Kab. Keerom;9;-2.88;140.74;Q27573
+1413;Kab. Kendal;7;-7.03;110.17;Q10618
+2717;Kota Kendari;8;-3.97;122.59;Q15379
+0705;Kab. Kepahiang;7;-3.60;102.56;Q7940
+0503;Kab. Kepulauan Anambas;7;3.00;106.00;Q26759674
+3103;Kab. Kepulauan Aru;9;-6.20;134.50;Q16561
+0303;Kab. Kepulauan Mentawai;7;-2.18;99.65;Q6038
+0405;Kab. Kepulauan Meranti;7;0.97;102.70;Q7630
+2905;Kab. Kepulauan Sangihe;8;3.00;125.50;Q15839
+2608;Kab. Kepulauan Selayar;8;-6.82;120.80;Q14619
+1302;Kab. Kepulauan Seribu;7;-5.75;106.61;
+2906;Kab. Kepulauan Siau Tagulandang Biaro;8;2.35;125.42;Q15840
+3205;Kab. Kepulauan Sula;9;-1.85;125.31;Q19149
+2907;Kab. Kepulauan Talaud;8;4.31;126.78;Q17056608
+3107;Kab. Kepulauan Tanimbar;9;-7.98;131.30;Q18961
+3310;Kab. Kepulauan Yapen;9;-1.79;136.28;Q27848
+0603;Kab. Kerinci;7;-1.94;101.34;Q7376
+2004;Kab. Ketapang;7;-1.58;110.50;Q14159
+1414;Kab. Klaten;7;-7.68;110.62;Q10619
+1707;Kab. Klungkung;8;-8.54;115.40;Q11503
+2706;Kab. Kolaka;8;-4.05;121.62;Q15358
+2707;Kab. Kolaka Timur;8;-4.02;121.86;Q15960838
+2708;Kab. Kolaka Utara;8;-3.34;121.04;Q15369
+2709;Kab. Konawe;8;-3.92;122.09;Q15359
+2710;Kab. Konawe Kepulauan;8;-4.12;123.10;Q15730145
+2711;Kab. Konawe Selatan;8;-4.19;122.45;Q15372
+2712;Kab. Konawe Utara;8;-3.41;122.02;Q15370
+2107;Kab. Kotabaru;8;-3.00;116.00;Q14174
+2913;Kota Kotamobagu;8;0.73;124.32;Q15846
+2207;Kab. Kotawaringin Barat;7;-2.40;111.73;Q14393
+2208;Kab. Kotawaringin Timur;7;-2.08;112.75;Q14191
+0406;Kab. Kuantan Singingi;7;-0.48;101.46;Q7626
+2005;Kab. Kubu Raya;7;0.02;109.34;Q14160
+1415;Kab. Kudus;7;-6.80;110.87;Q10620
+1503;Kab. Kulon Progo;7;-7.86;110.16;Q11479
+1211;Kab. Kuningan;7;-6.98;108.48;Q10376
+1905;Kab. Kupang;8;-10.16;123.59;Q14141
+1922;Kota Kupang;8;-10.16;123.58;Q14155
+2302;Kab. Kutai Barat;8;-0.51;115.78;Q14489
+2303;Kab. Kutai Kartanegara;8;-0.44;116.98;Q14473
+2304;Kab. Kutai Timur;8;1.04;117.83;Q14468
+0207;Kab. Labuhanbatu;7;2.27;100.10;Q5814
+0208;Kab. Labuhanbatu Selatan;7;1.98;100.10;Q5905
+0209;Kab. Labuhanbatu Utara;7;2.33;99.64;Q5842
+0803;Kab. Lahat;7;-3.79;103.54;Q8117
+2209;Kab. Lamandau;7;-1.84;111.29;Q14194
+1610;Kab. Lamongan;7;-7.12;112.42;Q11086
+1004;Kab. Lampung Barat;7;-5.15;104.19;Q8153
+1003;Kab. Lampung Selatan;7;-5.56;105.55;Q8147
+1001;Kab. Lampung Tengah;7;-4.87;105.27;Q8135
+1005;Kab. Lampung Timur;7;-5.10;105.68;Q8136
+1002;Kab. Lampung Utara;7;-4.82;104.80;Q8140
+2006;Kab. Landak;7;0.42;109.76;Q14161
+0210;Kab. Langkat;7;3.77;98.22;Q5833
+0120;Kota Langsa;7;4.47;97.95;Q5781
+3311;Kab. Lanny Jaya;9;-3.91;138.29;Q27594
+0512;Pulau Laut (Natuna);7;4.70;107.98;
+1101;Kab. Lebak;7;-6.65;106.22;Q10119
+0706;Kab. Lebong;7;-3.24;102.33;Q8031
+1906;Kab. Lembata;8;-8.41;123.55;Q14142
+0121;Kota Lhokseumawe;7;5.18;97.15;Q5784
+0304;Kab. Lima Puluh Kota;7;-0.02;100.59;Q6032
+0504;Kab. Lingga;7;-0.27;104.48;Q10099
+1803;Kab. Lombok Barat;8;-8.72;116.12;Q14123
+1804;Kab. Lombok Tengah;8;-8.70;116.27;Q14119
+1805;Kab. Lombok Timur;8;-8.65;116.53;Q14115
+1806;Kab. Lombok Utara;8;-8.35;116.15;Q14121
+0814;Kota Lubuk Linggau;7;-3.30;102.86;Q8129
+1611;Kab. Lumajang;7;-8.13;113.22;Q11087
+2609;Kab. Luwu;8;-3.35;120.22;Q14604
+2610;Kab. Luwu Timur;8;-2.53;121.12;Q14597
+2611;Kab. Luwu Utara;8;-2.60;120.25;Q14606
+1612;Kab. Madiun;7;-7.62;111.65;Q11091
+1633;Kota Madiun;7;-7.63;111.52;Q11444
+1416;Kab. Magelang;7;-7.66;110.27;Q10621
+1430;Kota Magelang;7;-7.47;110.22;Q11017
+1613;Kab. Magetan;7;-7.65;111.37;Q11092
+2305;Kab. Mahakam Ulu;8;0.50;115.28;Q12488347
+1212;Kab. Majalengka;7;-6.84;108.23;Q10377
+3001;Kab. Majene;8;-3.55;118.96;Q15344
+2622;Kota Makassar;8;-5.13;119.41;Q14634
+1907;Kab. Malaka;8;-9.57;124.91;Q4069046
+1614;Kab. Malang;7;-7.98;112.63;Q11095
+1634;Kota Malang;7;-7.97;112.63;Q11445
+2402;Kab. Malinau;8;2.45;115.68;Q14476
+3104;Kab. Maluku Barat Daya;9;-8.17;127.79;Q18935
+3105;Kab. Maluku Tengah;9;-3.30;128.96;Q4201768
+3106;Kab. Maluku Tenggara;9;-5.66;132.74;Q18849
+3002;Kab. Mamasa;8;-3.11;119.38;Q15347
+3312;Kab. Mamberamo Raya;9;-2.24;137.78;Q27668
+3313;Kab. Mamberamo Tengah;9;-3.88;139.17;Q27316
+3003;Kab. Mamuju;8;-2.68;118.90;Q15349
+3004;Kab. Mamuju Tengah;8;-2.09;119.49;Q12488349
+2914;Kota Manado;8;1.49;124.84;Q15847
+0211;Kab. Mandailing Natal;7;0.78;99.25;Q5837
+1908;Kab. Manggarai;8;-8.61;120.46;Q14143
+1909;Kab. Manggarai Barat;8;-8.64;119.88;Q14153
+1910;Kab. Manggarai Timur;8;-8.75;120.61;Q14137
+3403;Kab. Manokwari;9;-0.86;134.06;Q26748
+3404;Kab. Manokwari Selatan;9;-1.08;133.97;Q12488351
+3314;Kab. Mappi;9;-6.50;139.34;Q27679
+2612;Kab. Maros;8;-5.02;119.57;Q14611
+1810;Kota Mataram;8;-8.58;116.12;Q14126
+3405;Kab. Maybrat;9;-1.22;132.35;Q26759
+0228;Kota Medan;7;3.59;98.67;Q5972
+2007;Kab. Melawi;7;-0.34;111.70;Q14162
+2008;Kab. Mempawah;7;0.25;109.17;Q14163
+0604;Kab. Merangin;7;-2.07;102.13;Q7379
+3315;Kab. Merauke;9;-7.67;139.67;Q27693
+1006;Kab. Mesuji;7;-4.04;105.40;Q8139
+1015;Kota Metro;7;-5.12;105.30;Q8158
+0511;Pulau Midai (Natuna);7;3.00;107.78;
+3316;Kab. Mimika;9;-4.54;136.57;Q27700
+2908;Kab. Minahasa;8;1.25;124.83;Q15836
+2909;Kab. Minahasa Selatan;8;0.58;124.30;Q15842
+2910;Kab. Minahasa Tenggara;8;1.06;124.79;Q15843
+2911;Kab. Minahasa Utara;8;1.40;124.96;Q15838
+1615;Kab. Mojokerto;7;-7.55;112.50;Q11096
+1635;Kota Mojokerto;7;-7.47;112.43;Q11447
+2806;Kab. Morowali;8;-2.82;121.86;Q15815
+2807;Kab. Morowali Utara;8;-1.72;121.25;Q12488353
+0804;Kab. Muara Enim;7;-4.23;103.61;Q8119
+0605;Kab. Muaro Jambi;7;-1.45;103.52;Q7381
+0707;Kab. Mukomuko;7;-2.55;101.10;Q8033
+2713;Kab. Muna;8;-4.84;122.65;Q15363
+2714;Kab. Muna Barat;8;-4.83;122.48;Q19746428
+2210;Kab. Murung Raya;7;-1.41;115.13;Q14195
+0805;Kab. Musi Banyuasin;7;-2.89;103.81;Q8120
+0806;Kab. Musi Rawas;7;-3.08;103.20;Q8121
+0807;Kab. Musi Rawas Utara;7;-2.74;102.90;Q18511812
+3317;Kab. Nabire;9;-3.54;135.56;Q27708
+0115;Kab. Nagan Raya;7;4.17;96.32;Q5746
+1912;Kab. Nagekeo;8;-8.87;121.21;Q14144
+0505;Kab. Natuna;7;4.00;108.25;Q10100
+3318;Kab. Nduga;9;-4.45;138.10;Q27724
+1911;Kab. Ngada;8;-8.67;121.00;Q14145
+1616;Kab. Nganjuk;7;-7.60;111.93;Q11098
+1617;Kab. Ngawi;7;-7.46;111.30;Q11108
+0212;Kab. Nias;7;1.03;97.77;Q5841
+0213;Kab. Nias Barat;7;1.06;97.59;Q5909
+0214;Kab. Nias Selatan;7;0.58;97.78;Q5918
+0215;Kab. Nias Utara;7;1.39;97.36;Q5853
+2403;Kab. Nunukan;8;4.13;116.70;Q14481
+0808;Kab. Ogan Ilir;7;-3.43;104.63;Q8122
+0809;Kab. Ogan Komering Ilir;7;-3.37;105.37;Q8125
+0810;Kab. Ogan Komering Ulu;7;-4.13;104.03;Q8126
+0811;Kab. Ogan Komering Ulu Selatan;7;-4.66;104.01;Q8127
+0812;Kab. Ogan Komering Ulu Timur;7;-3.86;104.75;Q8110
+1618;Kab. Pacitan;7;-8.13;111.17;Q11111
+0314;Kota Padang;7;-0.96;100.36;Q7253
+0216;Kab. Padang Lawas;7;1.13;99.81;Q5866
+0217;Kab. Padang Lawas Utara;7;1.46;99.67;Q5857
+0315;Kota Padang Panjang;7;-0.46;100.40;Q7256
+0305;Kab. Padang Pariaman;7;-0.60;100.28;Q6042
+0229;Kota Padangsidimpuan;7;1.37;99.27;Q5974
+0815;Kota Pagar Alam;7;-4.02;103.25;Q8130
+0218;Kab. Pakpak Bharat;7;2.57;98.28;Q5872
+2214;Kota Palangka Raya;7;-2.21;113.92;Q14409
+0816;Kota Palembang;7;-2.98;104.76;Q8131
+2623;Kota Palopo;8;-3.00;120.20;Q14635
+2813;Kota Palu;8;-0.90;119.86;Q15826
+1619;Kab. Pamekasan;7;-7.07;113.50;Q11112
+1102;Kab. Pandeglang;7;-6.31;106.10;Q10121
+1213;Kab. Pangandaran;7;-7.70;108.49;Q46483
+2613;Kab. Pangkajene dan Kepulauan;8;-4.75;119.50;Q14613
+0907;Kota Pangkal Pinang;7;-2.10;106.10;Q8179
+3319;Kab. Paniai;9;-3.90;136.60;Q27738
+2624;Kota Parepare;8;-4.02;119.62;Q14636
+0316;Kota Pariaman;7;-0.63;100.12;Q7258
+2808;Kab. Parigi Moutong;8;0.34;120.18;Q15816
+0306;Kab. Pasaman;7;0.17;100.12;Q6048
+0307;Kab. Pasaman Barat;7;0.28;99.52;Q6103
+3005;Kab. Pasangkayu;8;-1.32;119.38;Q15350
+2306;Kab. Paser;8;-1.44;116.24;Q14485
+1620;Kab. Pasuruan;7;-7.73;112.83;Q11115
+1636;Kota Pasuruan;7;-7.64;112.91;Q11449
+1417;Kab. Pati;7;-6.77;111.10;Q10622
+0317;Kota Payakumbuh;7;-0.22;100.63;Q7261
+3406;Kab. Pegunungan Arfak;9;-0.94;133.90;Q16251650
+3320;Kab. Pegunungan Bintang;9;-4.52;140.30;Q27750
+0509;Pulau Pekajang (Lingga);7;-1.17;105.27;
+1418;Kab. Pekalongan;7;-6.88;109.67;Q10623
+1431;Kota Pekalongan;7;-6.89;109.68;Q11026
+0412;Kota Pekanbaru;7;0.53;101.45;Q7786
+0407;Kab. Pelalawan;7;0.21;102.19;Q7641
+1419;Kab. Pemalang;7;-7.03;109.40;Q10624
+0230;Kota Pematang Siantar;7;2.96;99.06;Q5979
+2307;Kab. Penajam Paser Utara;8;-1.29;116.51;Q14479
+0813;Kab. Penukal Abab Lematang Ilir;7;-3.21;104.09;Q15729116
+1007;Kab. Pesawaran;7;-5.43;105.18;Q8144
+1008;Kab. Pesisir Barat;7;-5.19;103.94;Q46481
+0308;Kab. Pesisir Selatan;7;-1.35;100.57;Q6065
+0116;Kab. Pidie;7;5.08;96.11;Q5751
+0117;Kab. Pidie Jaya;7;5.15;96.22;Q5754
+2614;Kab. Pinrang;8;-3.78;119.63;Q14615
+2505;Kab. Pohuwato;8;0.71;121.60;Q14523
+3006;Kab. Polewali Mandar;8;-3.41;119.33;Q15353
+1621;Kab. Ponorogo;7;-7.87;111.46;Q11118
+2013;Kota Pontianak;7;-0.08;109.37;Q14168
+2809;Kab. Poso;8;-1.40;120.75;Q15817
+0817;Kota Prabumulih;7;-3.43;104.24;Q8133
+1009;Kab. Pringsewu;7;-5.42;104.93;Q8145
+1622;Kab. Probolinggo;7;-7.74;113.47;Q11121
+1637;Kota Probolinggo;7;-7.75;113.22;Q11450
+2211;Kab. Pulang Pisau;7;-3.12;113.86;Q14385
+3207;Kab. Pulau Morotai;9;2.30;128.40;Q17053892
+3208;Kab. Pulau Taliabu;9;-1.80;124.80;Q676084
+3321;Kab. Puncak;9;-4.14;137.10;Q27761
+3322;Kab. Puncak Jaya;9;-3.51;137.87;Q27771
+1420;Kab. Purbalingga;7;-7.28;109.35;Q10625
+1214;Kab. Purwakarta;7;-6.54;107.44;Q10378
+1421;Kab. Purworejo;7;-7.72;110.02;Q10674
+3407;Kab. Raja Ampat;9;-0.50;130.00;Q26785
+0708;Kab. Rejang Lebong;7;-3.43;102.72;Q8035
+1422;Kab. Rembang;7;-6.72;111.35;Q10684
+0408;Kab. Rokan Hilir;7;2.17;100.83;Q7759
+0409;Kab. Rokan Hulu;7;0.93;100.50;Q7744
+1913;Kab. Rote Ndao;8;-10.47;123.38;Q14147
+0122;Kota Sabang;7;5.89;95.32;Q5787
+1914;Kab. Sabu Raijua;8;-10.56;121.79;Q14148
+1432;Kota Salatiga;7;-7.34;110.50;Q11021
+2310;Kota Samarinda;8;-0.50;117.15;Q14499
+2009;Kab. Sambas;7;1.42;109.33;Q14164
+0219;Kab. Samosir;7;2.64;98.72;Q5888
+1623;Kab. Sampang;7;-7.05;113.25;Q11127
+2010;Kab. Sanggau;7;0.12;110.60;Q14165
+3323;Kab. Sarmi;9;-2.42;139.08;Q27784
+0606;Kab. Sarolangun;7;-2.30;102.65;Q7383
+0318;Kota Sawahlunto;7;-0.68;100.78;Q7263
+2011;Kab. Sekadau;7;0.03;110.95;Q14166
+0709;Kab. Seluma;7;-3.97;102.47;Q8037
+1423;Kab. Semarang;7;-7.27;110.34;Q10687
+1433;Kota Semarang;7;-6.99;110.42;Q11025
+3108;Kab. Seram Bagian Barat;9;-3.07;128.20;Q18942
+3109;Kab. Seram Bagian Timur;9;-3.10;130.49;Q16569
+1103;Kab. Serang;7;-6.15;106.00;Q10122
+1106;Kota Serang;7;-6.12;106.15;Q10126
+0510;Pulau Serasan (Natuna);7;2.51;109.04;
+0220;Kab. Serdang Bedagai;7;3.37;99.03;Q5899
+2213;Kab. Seruyan;7;-2.33;112.25;Q14389
+0410;Kab. Siak;7;0.97;102.01;Q7777
+0231;Kota Sibolga;7;1.74;98.78;Q5984
+2615;Kab. Sidenreng Rappang;8;-3.93;119.80;Q11214749
+1624;Kab. Sidoarjo;7;-7.45;112.72;Q11129
+2810;Kab. Sigi;8;-1.39;119.97;Q15822
+0309;Kab. Sijunjung;7;-0.70;100.98;Q6055
+1915;Kab. Sikka;8;-8.62;122.21;Q14150
+0221;Kab. Simalungun;7;2.90;99.00;Q5903
+0118;Kab. Simeulue;7;2.62;96.08;Q5757
+2014;Kota Singkawang;7;0.90;108.98;Q14169
+2616;Kab. Sinjai;8;-5.20;120.15;Q14622
+2012;Kab. Sintang;7;-0.08;112.08;Q14167
+1625;Kab. Situbondo;7;-7.72;114.05;Q11134
+1504;Kab. Sleman;7;-7.68;110.32;Q11480
+3211;Kota Sofifi;9;0.74;127.56;
+0310;Kab. Solok;7;-0.97;100.82;Q6058
+0319;Kota Solok;7;-0.79;100.65;Q7266
+0311;Kab. Solok Selatan;7;-1.23;101.42;Q6083
+2617;Kab. Soppeng;8;-4.35;119.88;Q14629
+3408;Kab. Sorong;9;-1.10;131.52;Q26792
+3413;Kota Sorong;9;-0.88;131.26;Q26837
+3409;Kab. Sorong Selatan;9;-1.50;132.29;Q26802
+1424;Kab. Sragen;7;-7.41;110.94;Q10688
+1215;Kab. Subang;7;-6.57;107.76;Q10380
+0123;Kota Subulussalam;7;2.64;98.00;Q5789
+1216;Kab. Sukabumi;7;-6.99;106.55;Q10381
+1226;Kota Sukabumi;7;-6.93;106.92;Q10397
+2212;Kab. Sukamara;7;-2.63;111.24;Q14386
+1425;Kab. Sukoharjo;7;-7.68;110.83;Q10692
+1916;Kab. Sumba Barat;8;-9.57;119.45;Q14154
+1917;Kab. Sumba Barat Daya;8;-9.56;119.09;Q14152
+1918;Kab. Sumba Tengah;8;-9.63;119.62;Q14134
+1919;Kab. Sumba Timur;8;-9.88;120.25;Q14139
+1807;Kab. Sumbawa;8;-8.74;117.67;Q14122
+1808;Kab. Sumbawa Barat;8;-8.79;116.93;Q14124
+1217;Kab. Sumedang;7;-6.85;107.92;Q10382
+1626;Kab. Sumenep;7;-7.02;113.87;Q11137
+0611;Kota Sungai Penuh;7;-2.06;101.40;Q7592
+3324;Kab. Supiori;9;-0.73;135.58;Q27793
+1638;Kota Surabaya;7;-7.25;112.74;Q11462
+1434;Kota Surakarta;7;-7.57;110.82;Q4803
+2108;Kab. Tabalong;8;-2.16;115.38;Q14177
+1708;Kab. Tabanan;8;-8.55;115.12;Q11505
+2618;Kab. Takalar;8;-5.42;119.58;Q14630
+0508;Pulau Tambelan (Bintan);7;1.00;107.56;
+3410;Kab. Tambrauw;9;-0.61;132.49;Q26810
+2404;Kab. Tana Tidung;8;3.55;117.25;Q14487
+2619;Kab. Tana Toraja;8;-3.17;119.75;Q14632
+2109;Kab. Tanah Bumbu;8;-3.48;115.95;Q14179
+0312;Kab. Tanah Datar;7;-0.45;100.58;Q6093
+2110;Kab. Tanah Laut;8;-3.80;114.78;Q14178
+1104;Kab. Tangerang;7;-6.20;106.49;Q10123
+1107;Kota Tangerang;7;-6.17;106.64;Q10127
+1108;Kota Tangerang Selatan;7;-6.29;106.72;Q10128
+1012;Kab. Tanggamus;7;-5.48;104.68;Q8149
+0232;Kota Tanjung Balai;7;2.97;99.80;Q5987
+0607;Kab. Tanjung Jabung Barat;7;-0.83;103.46;Q7388
+0608;Kab. Tanjung Jabung Timur;7;-1.13;103.62;Q7384
+0507;Kota Tanjungpinang;7;0.92;104.46;Q10104
+0222;Kab. Tapanuli Selatan;7;1.52;99.30;Q5914
+0223;Kab. Tapanuli Tengah;7;1.90;98.67;Q5800
+0224;Kab. Tapanuli Utara;7;2.00;99.07;Q5863
+2111;Kab. Tapin;8;-2.93;115.16;Q14180
+2405;Kota Tarakan;8;3.30;117.63;Q14501
+1218;Kab. Tasikmalaya;7;-7.37;108.10;Q10385
+1227;Kota Tasikmalaya;7;-7.33;108.22;Q10399
+0233;Kota Tebing Tinggi;7;3.33;99.16;Q5989
+0609;Kab. Tebo;7;-1.38;102.32;Q7389
+1426;Kab. Tegal;7;-6.87;109.15;Q10705
+1435;Kota Tegal;7;-6.87;109.14;Q11027
+3411;Kab. Teluk Bintuni;9;-1.88;133.33;Q26819
+3412;Kab. Teluk Wondama;9;-2.70;134.50;Q26827
+1427;Kab. Temanggung;7;-7.30;110.17;Q10979
+3209;Kota Ternate;9;0.78;127.37;Q19151
+3210;Kota Tidore Kepulauan;9;0.61;127.57;Q19153
+1920;Kab. Timor Tengah Selatan;8;-9.86;124.28;Q14151
+1921;Kab. Timor Tengah Utara;8;-9.45;124.48;Q14146
+0225;Kab. Toba;7;2.40;99.22;Q5911
+2811;Kab. Tojo Una-Una;8;-0.88;121.63;Q15823
+2812;Kab. Toli-Toli;8;1.04;120.82;Q15824
+3325;Kab. Tolikara;9;-3.47;138.62;Q27802
+2915;Kota Tomohon;8;1.32;124.82;Q15848
+2620;Kab. Toraja Utara;8;-2.93;119.79;Q14609
+1627;Kab. Trenggalek;7;-8.05;111.72;Q11139
+3111;Kota Tual;9;-5.64;132.74;Q18975
+1628;Kab. Tuban;7;-6.88;112.05;Q11141
+1010;Kab. Tulang Bawang;7;-4.21;105.58;Q8151
+1011;Kab. Tulang Bawang Barat;7;-4.44;105.04;Q8154
+1629;Kab. Tulungagung;7;-8.07;111.90;Q11143
+2621;Kab. Wajo;8;-4.13;120.03;Q14633
+2715;Kab. Wakatobi;8;-5.32;123.59;Q15375
+3326;Kab. Waropen;9;-2.29;137.02;Q27815
+1013;Kab. Way Kanan;7;-4.45;104.53;Q8152
+1428;Kab. Wonogiri;7;-7.92;111.00;Q10981
+1429;Kab. Wonosobo;7;-7.36;109.93;Q11013
+3327;Kab. Yahukimo;9;-4.89;139.52;Q27825
+3328;Kab. Yalimo;9;-3.79;139.45;Q27838
+3330;Kab. Yapen Waropen;9;-1.88;136.24;
+1505;Kota Yogyakarta;7;-7.80;110.39;Q7568

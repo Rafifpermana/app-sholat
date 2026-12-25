@@ -10,6 +10,7 @@ namespace PengingatSholat
     {
         public string Id { get; set; }
         public string Nama { get; set; }
+        public string NomorWikidata { get; set; }
         public TimeSpan Zona { get; set; }
         public double Lintang { get; set; }
         public double Bujur { get; set; }
@@ -60,7 +61,8 @@ namespace PengingatSholat
                         new Kota
                         {
                             Id = bagian[0],
-                            Nama = bagian[1],
+                        Nama = bagian[1],
+                        NomorWikidata = bagian[5],
                             Zona = TimeSpan.FromHours(int.Parse(bagian[2])),
                             Lintang = double.Parse(bagian[3], CultureInfo.InvariantCulture),
                             Bujur = double.Parse(bagian[4], CultureInfo.InvariantCulture),

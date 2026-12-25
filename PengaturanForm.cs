@@ -28,8 +28,6 @@ namespace PengingatSholat
             this.mulai = mulai;
 
             SuspendLayout();
-            AutoScaleDimensions = new SizeF(96, 96);
-            AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(640, 624);
             Text = "Pengaturan Pengingat Sholat";
             Font = new Font("Segoe UI", 10.5f);
@@ -46,6 +44,9 @@ namespace PengingatSholat
             BagianTampilan(452);
             BagianBawah(564);
 
+            // Dipasang paling akhir, supaya tiap isi hanya dibesarkan satu kali
+            AutoScaleDimensions = new SizeF(96, 96);
+            AutoScaleMode = AutoScaleMode.Dpi;
             ResumeLayout();
             Segarkan();
         }
@@ -87,10 +88,14 @@ namespace PengingatSholat
         private void BagianLokasi(int y)
         {
             Judul("Lokasi", y);
-            Label kota = Tulisan("", 32, y + 36, 400, Gelap, ContentAlignment.MiddleLeft);
+            Label kota = Tulisan("", 32, y + 32, 400, Gelap, ContentAlignment.MiddleLeft);
             Button ganti = TombolBiasa("Ganti kota", 498, y + 30, 110);
 
-            pengisi.Add(() => kota.Text = pengaturan.Kota.Nama);
+            Centang("Ikuti lokasi laptop", 330, y,
+                () => pengaturan.LokasiOtomatis, nilai => pengaturan.LokasiOtomatis = nilai);
+            pengisi.Add(() => kota.Text = pengaturan.KotaSudahDiketahui
+                ? pengaturan.Kota.Nama
+                : "Belum diketahui, silakan pilih kota");
             ganti.Click += (s, e) => GantiKota();
         }
 
@@ -100,7 +105,11 @@ namespace PengingatSholat
             {
                 if (pilihan.ShowDialog(this) == DialogResult.OK)
                 {
-                    Ubah(() => pengaturan.IdKota = pilihan.Terpilih.Id);
+                    Ubah(() =>
+                    {
+                        pengaturan.IdKota = pilihan.Terpilih.Id;
+                        pengaturan.LokasiOtomatis = false;
+                    });
                 }
             }
         }
@@ -108,8 +117,8 @@ namespace PengingatSholat
         private void BagianSholat(int y)
         {
             Judul("Sholat", y);
-            Tulisan("Saat waktunya tiba", 150, y + 4, 300, Abu, ContentAlignment.MiddleLeft);
-            Tulisan("Koreksi menit", 470, y + 4, 138, Abu, ContentAlignment.MiddleCenter);
+            Tulisan("Saat waktunya tiba", 150, y, 300, Abu, ContentAlignment.MiddleLeft);
+            Tulisan("Koreksi menit", 470, y, 138, Abu, ContentAlignment.MiddleCenter);
             y += 38;
 
             foreach (Sholat sholat in Enum.GetValues(typeof(Sholat)))
@@ -262,9 +271,9 @@ namespace PengingatSholat
 
         private void Judul(string teks, int y)
         {
-            Label judul = Tulisan(teks, 32, y, 300, Gelap, ContentAlignment.MiddleLeft);
+            Label judul = Tulisan(teks, 32, y + 2, 0, Gelap, ContentAlignment.MiddleLeft);
             judul.Font = new Font("Segoe UI Semibold", 13.5f);
-            judul.Height = 30;
+            judul.AutoSize = true;
         }
 
         private Label Tulisan(
@@ -286,7 +295,7 @@ namespace PengingatSholat
                 x,
                 y,
                 lebar,
-                24
+                30
             );
         }
 

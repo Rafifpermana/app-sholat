@@ -36,8 +36,6 @@ namespace PengingatSholat
         public PilihKotaForm(Kota sekarang)
         {
             SuspendLayout();
-            AutoScaleDimensions = new SizeF(96, 96);
-            AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(380, 460);
             Text = "Pilih kota";
             Font = new Font("Segoe UI", 10.5f);
@@ -60,6 +58,9 @@ namespace PengingatSholat
             CancelButton = batal;
             kotakCari.TextChanged += (s, e) => Saring(kotakCari.Text);
             daftar.DoubleClick += (s, e) => pilih.PerformClick();
+            // Dipasang paling akhir, supaya tiap isi hanya dibesarkan satu kali
+            AutoScaleDimensions = new SizeF(96, 96);
+            AutoScaleMode = AutoScaleMode.Dpi;
             ResumeLayout();
 
             Saring("");

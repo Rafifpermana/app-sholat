@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PengingatSholat.csproj" />
+    <Reference Include="System.Device" />
   </ItemGroup>
 
   <ItemGroup>

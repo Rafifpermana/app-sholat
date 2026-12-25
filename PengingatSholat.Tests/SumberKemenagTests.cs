@@ -4,6 +4,9 @@ using System.IO;
 using System.Threading.Tasks;
 using Xunit;
 
+// Folder catatan dipakai bersama, jadi uji dijalankan bergantian
+[assembly: CollectionBehavior(DisableTestParallelization = true)]
+
 namespace PengingatSholat.Tests
 {
     public class SumberKemenagTests : IDisposable
