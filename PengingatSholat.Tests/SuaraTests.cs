@@ -46,6 +46,20 @@ namespace PengingatSholat.Tests
             Assert.Equal(0, sumber.Read(new float[1000], 0, 1000));
         }
 
+        [Fact]
+        public void Disenyapkan_AdzanTetapBerjalanLaluTerdengarLagi()
+        {
+            using (SumberSuara sumber = new SumberSuara(PemutarAdzan.Berkas(Sholat.Isya), 80))
+            {
+                sumber.Senyap = true;
+                Assert.Equal(0f, PalingKeras(sumber));
+                Assert.True(sumber.Posisi > TimeSpan.FromSeconds(9));
+
+                sumber.Senyap = false;
+                Assert.True(PalingKeras(sumber) > 0.05f);
+            }
+        }
+
         private static float PalingKeras(SumberSuara sumber)
         {
             float[] sepuluhDetik = new float[

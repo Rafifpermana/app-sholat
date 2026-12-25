@@ -27,36 +27,49 @@ namespace PengingatSholat
         public static Keputusan Putuskan(
             DateTimeOffset sekarang,
             DateTimeOffset sudahSampai,
-            IReadOnlyList<JadwalHari> jadwal
+            IReadOnlyList<JadwalHari> jadwal,
+            Pengaturan pengaturan = null
         )
         {
+            pengaturan = pengaturan ?? new Pengaturan();
             WaktuSholat berikutnya = Penentu.Berikutnya(sekarang, jadwal);
             WaktuSholat terakhir = Terakhir(sekarang, jadwal);
+
             bool segera =
-                berikutnya.Waktu - sekarang <= JarakSegera && Baru(berikutnya, sudahSampai);
+                pengaturan.Ingatkan
+                && berikutnya.Waktu - sekarang <= JarakSegera
+                && PerluMuncul(berikutnya, sudahSampai, pengaturan);
 
             if (
                 terakhir != null
-                && Baru(terakhir, sudahSampai)
+                && PerluMuncul(terakhir, sudahSampai, pengaturan)
                 && MasihWaktunya(terakhir, sekarang)
             )
             {
-                if (sekarang - terakhir.Waktu <= BatasTelat)
+                bool telat = sekarang - terakhir.Waktu > BatasTelat;
+
+                if (!telat)
                 {
+                    Bunyi adzan = Bersuara(terakhir, sekarang, pengaturan)
+                        ? Bunyi.Adzan
+                        : Bunyi.Tidak;
                     return new Keputusan
                     {
                         Bentuk = Bentuk.Adzan,
-                        Bunyi = Bunyi.Adzan,
+                        Bunyi = adzan,
                         Sholat = terakhir,
                     };
                 }
 
                 if (!segera)
                 {
+                    Bunyi pendek = Bersuara(terakhir, sekarang, pengaturan)
+                        ? Bunyi.Pendek
+                        : Bunyi.Tidak;
                     return new Keputusan
                     {
                         Bentuk = Bentuk.Terlewat,
-                        Bunyi = Bunyi.Pendek,
+                        Bunyi = pendek,
                         Sholat = terakhir,
                     };
                 }
@@ -105,9 +118,25 @@ namespace PengingatSholat
             return sudahSampai - sekarang > MasihSama ? Awal(sekarang) : sudahSampai;
         }
 
-        private static bool Baru(WaktuSholat sholat, DateTimeOffset sudahSampai)
+        private static bool PerluMuncul(
+            WaktuSholat sholat,
+            DateTimeOffset sudahSampai,
+            Pengaturan pengaturan
+        )
         {
-            return sholat.Waktu - sudahSampai > MasihSama;
+            bool belumPernah = sholat.Waktu - sudahSampai > MasihSama;
+
+            return belumPernah && pengaturan.Mode[sholat.Sholat] != ModeSholat.Mati;
+        }
+
+        private static bool Bersuara(
+            WaktuSholat sholat,
+            DateTimeOffset sekarang,
+            Pengaturan pengaturan
+        )
+        {
+            return pengaturan.Mode[sholat.Sholat] == ModeSholat.Adzan
+                && !pengaturan.SedangSenyap(sekarang);
         }
 
         private static bool MasihWaktunya(WaktuSholat sholat, DateTimeOffset sekarang)

@@ -9,16 +9,29 @@ namespace PengingatSholat
         private readonly object kunci = new object();
         private readonly Mp3FileReaderBase pembaca;
         private readonly VolumeSampleProvider suara;
+        private readonly float keras;
+        private bool senyap;
         private bool ditutup;
 
         public SumberSuara(string berkas, int volume)
         {
             pembaca = new Mp3FileReaderBase(berkas, format => new AcmMp3FrameDecompressor(format));
-            suara = new VolumeSampleProvider(pembaca.ToSampleProvider()) { Volume = volume / 100f };
+            keras = volume / 100f;
+            suara = new VolumeSampleProvider(pembaca.ToSampleProvider()) { Volume = keras };
             Panjang = pembaca.TotalTime;
         }
 
         public TimeSpan Panjang { get; }
+
+        public bool Senyap
+        {
+            get { return senyap; }
+            set
+            {
+                senyap = value;
+                suara.Volume = senyap ? 0 : keras;
+            }
+        }
 
         public WaveFormat WaveFormat
         {

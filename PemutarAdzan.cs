@@ -18,6 +18,11 @@ namespace PengingatSholat
 
         public event EventHandler Selesai;
 
+        public bool Berbunyi
+        {
+            get { return sumber != null && !sumber.Senyap; }
+        }
+
         public PemutarAdzan()
         {
             pengawas.Tick += SaatDiawasi;
@@ -48,6 +53,14 @@ namespace PengingatSholat
             detikDiam = 0;
             Sambung();
             pengawas.Start();
+        }
+
+        public void Senyapkan(bool senyap)
+        {
+            if (sumber != null)
+            {
+                sumber.Senyap = senyap;
+            }
         }
 
         public void BunyiPendek()

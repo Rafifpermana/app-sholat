@@ -119,6 +119,14 @@ namespace PengingatSholat
             return "Sejak " + jam + ", " + Lama(TimeSpan.FromMinutes(menitPenuh)) + " lalu";
         }
 
+        public static string TeksSenyap(DateTimeOffset sampai)
+        {
+            bool tengahMalam = sampai.TimeOfDay == TimeSpan.Zero;
+            string jam = sampai.ToString("HH:mm", CultureInfo.InvariantCulture);
+
+            return "Senyap sampai " + (tengahMalam ? "besok" : jam);
+        }
+
         private static string Lama(TimeSpan sisa)
         {
             int semuaMenit = (int)Math.Ceiling(sisa.TotalMinutes);

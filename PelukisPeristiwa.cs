@@ -57,8 +57,19 @@ namespace PengingatSholat
                 new RectangleF(96, 62, 220, 22),
                 StringAlignment.Near
             );
-            Gelombang(g, Warna(sholat), isi.Detik);
-            GambarTombol(g, Tata.Hentikan, "Hentikan", Warna(sholat), AbuTombol);
+
+            if (isi.Berbunyi)
+            {
+                Gelombang(g, Warna(sholat), isi.Detik);
+            }
+
+            GambarTombol(
+                g,
+                Tata.Hentikan,
+                isi.Berbunyi ? "Hentikan" : "Oke",
+                Warna(sholat),
+                AbuTombol
+            );
         }
 
         private static void Terlewat(Graphics g, IsiPulau isi)
@@ -85,6 +96,36 @@ namespace PengingatSholat
                 StringAlignment.Near
             );
             GambarTombol(g, Tata.Oke, "Oke", Color.FromArgb(42, 42, 46), Putih);
+        }
+
+        private static void IkonSenyap(Graphics g, RectangleF area)
+        {
+            GraphicsState semula = g.Save();
+            g.TranslateTransform(area.X, area.Y);
+            g.ScaleTransform(area.Width / 24, area.Height / 24);
+
+            PointF[] pengeras =
+            {
+                new PointF(4, 9.5f),
+                new PointF(7.5f, 9.5f),
+                new PointF(12, 5.5f),
+                new PointF(12, 18.5f),
+                new PointF(7.5f, 14.5f),
+                new PointF(4, 14.5f),
+            };
+
+            using (Pen garis = new Pen(Abu, 1.8f))
+            {
+                garis.LineJoin = LineJoin.Round;
+                garis.StartCap = LineCap.Round;
+                garis.EndCap = LineCap.Round;
+
+                g.DrawPolygon(garis, pengeras);
+                g.DrawLine(garis, 16, 9.5f, 21, 14.5f);
+                g.DrawLine(garis, 21, 9.5f, 16, 14.5f);
+            }
+
+            g.Restore(semula);
         }
 
         private static void Gelombang(Graphics g, Color warna, float detik)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Net.NetworkInformation;
 using System.Threading;
 using System.Windows.Forms;
@@ -14,9 +15,10 @@ namespace PengingatSholat
         private const string IdKota = "1301";
         private const double Lintang = -6.2;
         private const double Bujur = 106.8167;
-        private const int Volume = 80;
         private static readonly TimeSpan Zona = TimeSpan.FromHours(7);
 
+        private readonly string berkasPengaturan = Path.Combine(Catatan.Folder, "pengaturan.txt");
+        private readonly Pengaturan pengaturan;
         private readonly SumberKemenag sumber = new SumberKemenag();
         private readonly Riwayat riwayat = new Riwayat();
         private readonly PulauForm pulau = new PulauForm();
@@ -24,21 +26,23 @@ namespace PengingatSholat
         private readonly PemutarAdzan pemutar = new PemutarAdzan();
         private readonly Timer timer = new Timer();
         private readonly Timer jedaJaringan = new Timer { Interval = 2000 };
-        private readonly Timer jedaTutup = new Timer { Interval = 10000 };
+        private readonly Timer jedaTutup = new Timer();
         private readonly SynchronizationContext layar;
 
         private List<JadwalHari> jadwal = new List<JadwalHari>();
         private DateTimeOffset terakhirMuat = DateTimeOffset.MinValue;
         private bool sedangMuat;
-        private Bentuk bentuk = Bentuk.Kecil;
+        private Bentuk bentuk;
         private WaktuSholat sorotan;
         private DateTimeOffset sudahSampai;
 
         public Aplikasi()
         {
-            tray.KeluarDiklik += SaatKeluar;
+            pengaturan = Pengaturan.Muat(berkasPengaturan);
+            bentuk = pengaturan.JadwalSaatMulai ? Bentuk.Jadwal : Bentuk.Kecil;
+
             tray.Diklik += SaatTrayDiklik;
-            tray.TesAdzanDiklik += SaatTesAdzan;
+            tray.Dipilih += SaatMenuDipilih;
             pulau.TombolDiklik += SaatTombolDiklik;
             pemutar.Selesai += SaatSuaraSelesai;
             timer.Tick += SaatPerluCek;
@@ -65,8 +69,12 @@ namespace PengingatSholat
             }
 
             DateTime hariIni = sekarang.ToOffset(Zona).Date;
-            List<JadwalHari> lengkap = HitungLokal.Lengkapi(jadwal, hariIni, Lintang, Bujur, Zona);
+            List<JadwalHari> lengkap = pengaturan.Terapkan(
+                HitungLokal.Lengkapi(jadwal, hariIni, Lintang, Bujur, Zona)
+            );
             WaktuSholat berikutnya = Penentu.Berikutnya(sekarang, lengkap);
+
+            bool senyap = pengaturan.SedangSenyap(sekarang);
 
             IkutiAturan(sekarang, lengkap);
 
@@ -78,9 +86,16 @@ namespace PengingatSholat
                     Sorotan = sorotan,
                     Sekarang = sekarang,
                     Kota = Kota,
+                    Berbunyi = pemutar.Berbunyi,
+                    SelaluTampil = pengaturan.SelaluTampil,
+                    SenyapSampai = senyap ? pengaturan.SenyapSampai : null,
                 }
             );
-            tray.Atur(berikutnya.Sholat, Penentu.TeksTray(berikutnya, sekarang));
+            tray.Atur(
+                berikutnya.Sholat,
+                Penentu.TeksTray(berikutnya, sekarang) + (senyap ? " (senyap)" : "")
+            );
+            tray.AturMenu(senyap, pengaturan.SelaluTampil);
 
             TimeSpan jeda =
                 bentuk == Bentuk.Segera
@@ -93,7 +108,7 @@ namespace PengingatSholat
         private void IkutiAturan(DateTimeOffset sekarang, List<JadwalHari> lengkap)
         {
             sudahSampai = AturanAdzan.Benarkan(sudahSampai, sekarang);
-            Keputusan baru = AturanAdzan.Putuskan(sekarang, sudahSampai, lengkap);
+            Keputusan baru = AturanAdzan.Putuskan(sekarang, sudahSampai, lengkap, pengaturan);
 
             if (baru.Bentuk == Bentuk.Adzan || baru.Bentuk == Bentuk.Terlewat)
             {
@@ -115,11 +130,15 @@ namespace PengingatSholat
 
             if (baru.Bunyi == Bunyi.Adzan)
             {
-                pemutar.Putar(baru.Sholat.Sholat, Volume);
+                pemutar.Putar(baru.Sholat.Sholat, pengaturan.Volume);
             }
             else if (baru.Bunyi == Bunyi.Pendek)
             {
                 pemutar.BunyiPendek();
+            }
+            else if (baru.Bentuk == Bentuk.Adzan)
+            {
+                TutupSetelah(60);
             }
         }
 
@@ -133,6 +152,12 @@ namespace PengingatSholat
             {
                 pemutar.Hentikan();
             }
+        }
+
+        private void TutupSetelah(int detik)
+        {
+            jedaTutup.Interval = detik * 1000;
+            jedaTutup.Start();
         }
 
         private async void MuatJadwal(DateTimeOffset sekarang)
@@ -156,19 +181,63 @@ namespace PengingatSholat
             Perbarui();
         }
 
-        private void SaatTesAdzan(object sender, EventArgs e)
+        private void TesAdzan()
         {
             AturBentuk(
                 Bentuk.Adzan,
                 new WaktuSholat { Sholat = Sholat.Maghrib, Waktu = DateTimeOffset.Now }
             );
-            pemutar.Putar(Sholat.Maghrib, Volume);
+            pemutar.Putar(Sholat.Maghrib, pengaturan.Volume);
             Perbarui();
+        }
+
+        private void Senyapkan(DateTimeOffset? sampai)
+        {
+            pengaturan.SenyapSampai = sampai;
+            pengaturan.Simpan(berkasPengaturan);
+            pemutar.Senyapkan(sampai != null);
+            Perbarui();
+        }
+
+        private void SaatMenuDipilih(object sender, Perintah perintah)
+        {
+            DateTimeOffset sekarang = DateTimeOffset.Now.ToOffset(Zona);
+
+            switch (perintah)
+            {
+                case Perintah.BukaJadwal:
+                    Pindah(Bentuk.Jadwal);
+                    break;
+                case Perintah.TesAdzan:
+                    TesAdzan();
+                    break;
+                case Perintah.SenyapSatuJam:
+                    Senyapkan(sekarang.AddHours(1));
+                    break;
+                case Perintah.SenyapDuaJam:
+                    Senyapkan(sekarang.AddHours(2));
+                    break;
+                case Perintah.SenyapSampaiBesok:
+                    Senyapkan(new DateTimeOffset(sekarang.Date.AddDays(1), Zona));
+                    break;
+                case Perintah.BatalSenyap:
+                    Senyapkan(null);
+                    break;
+                case Perintah.SelaluTampil:
+                    pengaturan.SelaluTampil = !pengaturan.SelaluTampil;
+                    pengaturan.Simpan(berkasPengaturan);
+                    Perbarui();
+                    break;
+                case Perintah.Keluar:
+                    ExitThread();
+                    break;
+            }
         }
 
         private void SaatSuaraSelesai(object sender, EventArgs e)
         {
-            jedaTutup.Start();
+            TutupSetelah(10);
+            Perbarui();
         }
 
         private void SaatJedaTutup(object sender, EventArgs e)
@@ -208,11 +277,6 @@ namespace PengingatSholat
             jedaJaringan.Stop();
             terakhirMuat = DateTimeOffset.MinValue;
             Perbarui();
-        }
-
-        private void SaatKeluar(object sender, EventArgs e)
-        {
-            ExitThread();
         }
 
         protected override void Dispose(bool disposing)

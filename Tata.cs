@@ -29,6 +29,9 @@ namespace PengingatSholat
         public DateTimeOffset Sekarang { get; set; }
         public string Kota { get; set; }
         public float Detik { get; set; }
+        public bool Berbunyi { get; set; }
+        public bool SelaluTampil { get; set; }
+        public DateTimeOffset? SenyapSampai { get; set; }
     }
 
     public static class Tata

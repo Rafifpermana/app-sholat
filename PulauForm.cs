@@ -99,7 +99,8 @@ namespace PengingatSholat
 
         private void AturPewaktu()
         {
-            bool gelombang = isi.Bentuk == Bentuk.Adzan && JendelaHalus.AnimasiMenyala();
+            bool gelombang =
+                isi.Bentuk == Bentuk.Adzan && isi.Berbunyi && JendelaHalus.AnimasiMenyala();
 
             pewaktu.Interval = bergerak ? 15 : 60;
             pewaktu.Enabled = bergerak || gelombang;
@@ -107,7 +108,7 @@ namespace PengingatSholat
 
         private void AturTampil(bool layarPenuh)
         {
-            Visible = Tata.Tampil(isi.Bentuk, layarPenuh);
+            Visible = Tata.Tampil(isi.Bentuk, layarPenuh || !isi.SelaluTampil);
         }
 
         private Point TengahAtas(Size besar)

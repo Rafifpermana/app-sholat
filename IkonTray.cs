@@ -5,24 +5,67 @@ using System.Windows.Forms;
 
 namespace PengingatSholat
 {
+    public enum Perintah
+    {
+        BukaJadwal,
+        TesAdzan,
+        SenyapSatuJam,
+        SenyapDuaJam,
+        SenyapSampaiBesok,
+        BatalSenyap,
+        SelaluTampil,
+        Keluar,
+    }
+
     public class IkonTray : IDisposable
     {
         private readonly NotifyIcon ikon = new NotifyIcon();
         private readonly ContextMenuStrip menu = new ContextMenuStrip();
+        private readonly ToolStripMenuItem senyapkan = new ToolStripMenuItem("Senyapkan");
+        private readonly ToolStripItem batalSenyap;
+        private readonly ToolStripMenuItem selaluTampil;
         private Sholat? terpasang;
 
-        public event EventHandler KeluarDiklik;
         public event EventHandler Diklik;
-        public event EventHandler TesAdzanDiklik;
+        public event EventHandler<Perintah> Dipilih;
 
         public IkonTray()
         {
-            menu.Items.Add("Tes adzan", null, (s, e) =>
-                TesAdzanDiklik?.Invoke(this, EventArgs.Empty)
-            );
-            menu.Items.Add("Keluar", null, SaatKeluarDiklik);
+            Tambah(menu.Items, "Jadwal hari ini", Perintah.BukaJadwal);
+            Tambah(menu.Items, "Tes adzan", Perintah.TesAdzan);
+
+            menu.Items.Add(senyapkan);
+            Tambah(senyapkan.DropDownItems, "1 jam", Perintah.SenyapSatuJam);
+            Tambah(senyapkan.DropDownItems, "2 jam", Perintah.SenyapDuaJam);
+            Tambah(senyapkan.DropDownItems, "Sampai besok", Perintah.SenyapSampaiBesok);
+            batalSenyap = Tambah(menu.Items, "Bunyikan lagi", Perintah.BatalSenyap);
+
+            selaluTampil = Tambah(menu.Items, "Selalu tampil di layar", Perintah.SelaluTampil);
+            menu.Items.Add(new ToolStripSeparator());
+            Tambah(menu.Items, "Keluar", Perintah.Keluar);
+
             ikon.ContextMenuStrip = menu;
             ikon.MouseClick += SaatIkonDiklik;
+        }
+
+        public void AturMenu(bool sedangSenyap, bool tampil)
+        {
+            senyapkan.Checked = sedangSenyap;
+            batalSenyap.Visible = sedangSenyap;
+            selaluTampil.Checked = tampil;
+        }
+
+        private ToolStripMenuItem Tambah(
+            ToolStripItemCollection tempat,
+            string teks,
+            Perintah perintah
+        )
+        {
+            ToolStripMenuItem item = new ToolStripMenuItem(teks);
+            item.Click += (s, e) => Dipilih?.Invoke(this, perintah);
+            tempat.Add(item);
+
+            return item;
         }
 
         public void Atur(Sholat sholat, string teks)
@@ -51,11 +94,6 @@ namespace PengingatSholat
             {
                 Diklik?.Invoke(this, EventArgs.Empty);
             }
-        }
-
-        private void SaatKeluarDiklik(object sender, EventArgs e)
-        {
-            KeluarDiklik?.Invoke(this, EventArgs.Empty);
         }
 
         private void GantiGambar(Sholat sholat)

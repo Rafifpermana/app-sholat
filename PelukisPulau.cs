@@ -150,9 +150,19 @@ namespace PengingatSholat
         private static void Kecil(Graphics g, IsiPulau isi)
         {
             Sholat sholat = isi.Berikutnya.Sholat;
-            string sisa = Penentu.TeksPulau(isi.Berikutnya, isi.Sekarang);
+            bool senyap = isi.SenyapSampai != null;
+            string sisa = senyap
+                ? Penentu.TeksSenyap(isi.SenyapSampai.Value)
+                : Penentu.TeksPulau(isi.Berikutnya, isi.Sekarang);
 
-            Ikon(g, sholat, new RectangleF(13, 8, 22, 22));
+            if (senyap)
+            {
+                IkonSenyap(g, new RectangleF(13, 8, 22, 22));
+            }
+            else
+            {
+                Ikon(g, sholat, new RectangleF(13, 8, 22, 22));
+            }
             Tulis(
                 g,
                 sholat.ToString(),
