@@ -35,7 +35,7 @@ namespace PengingatSholat
             ForeColor = Gelap;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
-            ShowIcon = false;
+            Icon = Icon.ExtractAssociatedIcon(typeof(PengaturanForm).Assembly.Location);
             StartPosition = FormStartPosition.Manual;
 
             BagianLokasi(16);
@@ -91,11 +91,18 @@ namespace PengingatSholat
             Label kota = Tulisan("", 32, y + 32, 400, Gelap, ContentAlignment.MiddleLeft);
             Button ganti = TombolBiasa("Ganti kota", 498, y + 30, 110);
 
-            Centang("Ikuti lokasi laptop", 330, y,
-                () => pengaturan.LokasiOtomatis, nilai => pengaturan.LokasiOtomatis = nilai);
-            pengisi.Add(() => kota.Text = pengaturan.KotaSudahDiketahui
-                ? pengaturan.Kota.Nama
-                : "Belum diketahui, silakan pilih kota");
+            Centang(
+                "Ikuti lokasi laptop",
+                330,
+                y,
+                () => pengaturan.LokasiOtomatis,
+                nilai => pengaturan.LokasiOtomatis = nilai
+            );
+            pengisi.Add(() =>
+                kota.Text = pengaturan.KotaSudahDiketahui
+                    ? pengaturan.Kota.Nama
+                    : "Belum diketahui, silakan pilih kota"
+            );
             ganti.Click += (s, e) => GantiKota();
         }
 

@@ -6,6 +6,9 @@
     <LangVersion>latest</LangVersion>
     <DefaultItemExcludes>$(DefaultItemExcludes);PengingatSholat.Tests/**</DefaultItemExcludes>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Ikon.ico</ApplicationIcon>
+    <AssemblyTitle>Pengingat Sholat</AssemblyTitle>
+    <Version>1.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
