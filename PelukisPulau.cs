@@ -41,6 +41,22 @@ namespace PengingatSholat
             return gambar;
         }
 
+                public static Bitmap UntukTray(Sholat sholat, int ukuran)
+        {
+            Bitmap gambar = new Bitmap(ukuran, ukuran, PixelFormat.Format32bppArgb);
+
+            using (Graphics g = Graphics.FromImage(gambar))
+            {
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.ScaleTransform(ukuran / 24f, ukuran / 24f);
+
+                Latar(g, 24, 24, 7);
+                Ikon(g, sholat, new RectangleF(3, 3, 18, 18));
+            }
+
+            return gambar;
+        }
+
         public static Color Warna(Sholat sholat)
         {
             switch (sholat)

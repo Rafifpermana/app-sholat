@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Xunit;
+using System.Globalization;
 
 namespace PengingatSholat.Tests
 {
@@ -66,6 +67,35 @@ namespace PengingatSholat.Tests
 
         private static DateTimeOffset Jam(int tanggal, int jam, int menit)
         {
+                    [Fact]
+        public void TeksTray_JamnyaSelaluPakaiTitikDua()
+        {
+            CultureInfo semula = CultureInfo.CurrentCulture;
+            CultureInfo.CurrentCulture = new CultureInfo("id-ID");
+
+            try
+            {
+                WaktuSholat maghrib = new WaktuSholat { Sholat = Sholat.Maghrib, Waktu = Jam(25, 18, 10) };
+
+                string hasil = Penentu.TeksTray(maghrib, Jam(25, 16, 50));
+
+                Assert.Equal("Maghrib 18:10 - 1 jam 20 menit lagi", hasil);
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = semula;
+            }
+        }
+
+        [Theory]
+        [InlineData(0, 60)]
+        [InlineData(45, 15)]
+        public void JedaKeMenitBerikutnya_SampaiMenitBerganti(int detik, int harapan)
+        {
+            DateTimeOffset sekarang = Jam(25, 16, 50).AddSeconds(detik);
+
+            Assert.Equal(TimeSpan.FromSeconds(harapan), Penentu.JedaKeMenitBerikutnya(sekarang));
+        }
             return new DateTimeOffset(2026, 12, tanggal, jam, menit, 0, TimeSpan.FromHours(7));
         }
 

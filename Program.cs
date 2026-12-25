@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace PengingatSholat
@@ -8,9 +9,21 @@ namespace PengingatSholat
         [STAThread]
         private static void Main()
         {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new PulauForm());
+            using (Mutex kunci = new Mutex(true, "PengingatSholat", out bool pertama))
+            {
+                if (!pertama)
+                {
+                    return;
+                }
+
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+
+                using (Aplikasi aplikasi = new Aplikasi())
+                {
+                    Application.Run(aplikasi);
+                }
+            }
         }
     }
 }

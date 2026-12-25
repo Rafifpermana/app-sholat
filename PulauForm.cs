@@ -29,11 +29,11 @@ namespace PengingatSholat
             }
         }
 
-        protected override void OnLoad(EventArgs e)
-        {
-            base.OnLoad(e);
-            TampilkanKecil(Sholat.Maghrib, "1 jam 20 menit lagi");
-        }
+        // protected override void OnLoad(EventArgs e)
+        // {
+        //     base.OnLoad(e);
+        //     TampilkanKecil(Sholat.Maghrib, "1 jam 20 menit lagi");
+        // }
 
         public void TampilkanKecil(Sholat sholat, string sisa)
         {
@@ -54,10 +54,10 @@ namespace PengingatSholat
             Bounds = new Rectangle(kiri, atas, ukuran.Width, ukuran.Height);
         }
 
-        protected override void OnClick(EventArgs e)
-        {
-            base.OnClick(e);
-            Close();
-        }
+        // protected override void OnClick(EventArgs e)
+        // {
+        //     base.OnClick(e);
+        //     Close();
+        // }
     }
 }

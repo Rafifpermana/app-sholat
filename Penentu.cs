@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace PengingatSholat
 {
@@ -44,6 +45,21 @@ namespace PengingatSholat
             }
 
             return jam + " jam " + menit + " menit lagi";
+        }
+
+                public static string TeksTray(WaktuSholat berikutnya, DateTimeOffset sekarang)
+        {
+            string jam = berikutnya.Waktu.ToString("HH:mm", CultureInfo.InvariantCulture);
+            string sisa = TeksSisa(berikutnya.Waktu - sekarang);
+
+            return berikutnya.Sholat + " " + jam + " - " + sisa;
+        }
+
+        public static TimeSpan JedaKeMenitBerikutnya(DateTimeOffset sekarang)
+        {
+            double sudahLewat = sekarang.TimeOfDay.TotalSeconds % 60;
+
+            return TimeSpan.FromSeconds(60 - sudahLewat);
         }
     }
 }
