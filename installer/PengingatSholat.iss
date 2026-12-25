@@ -21,10 +21,15 @@ SolidCompression=yes
 WizardStyle=modern
 
 [Languages]
-Name: "id"; MessagesFile: "compiler:Default.isl,Indonesian.isl"
+Name: "en"; MessagesFile: "compiler:Default.isl"
+
+[Messages]
+SetupAppRunningError=%1 is running.%n%nRight-click its icon near the clock, choose Exit, then click OK.
+UninstallAppRunningError=%1 is running.%n%nRight-click its icon near the clock, choose Exit, then click OK.
+SelectTasksLabel2=You can change this later in the app's Settings window. Click Next to install.
 
 [Tasks]
-Name: "otomatis"; Description: "Jalan saat Windows menyala"; Flags: checkedonce
+Name: "otomatis"; Description: "Start with Windows"; Flags: checkedonce
 
 ; Folder suara dari versi yang dipasang sebelum namanya menjadi Sounds
 [InstallDelete]
@@ -42,4 +47,4 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "PengingatSholat"; Flags: uninsdeletevalue
 
 [Run]
-Filename: "{app}\PengingatSholat.exe"; Description: "Jalankan Pengingat Sholat sekarang"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\PengingatSholat.exe"; Description: "Open Pengingat Sholat now"; Flags: nowait postinstall skipifsilent
