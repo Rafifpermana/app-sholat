@@ -24,5 +24,6 @@
 
   <ItemGroup>
     <None Update="Suara\*.mp3" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Data\kota.txt" />
   </ItemGroup>
 </Project>

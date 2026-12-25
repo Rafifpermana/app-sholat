@@ -367,6 +367,7 @@ namespace PengingatSholat
         )
         {
             string huruf = tebal ? "Segoe UI Semibold" : "Segoe UI";
+            ukuran = UkuranMuat(g, teks, huruf, ukuran, area.Width);
 
             using (Font font = new Font(huruf, ukuran, GraphicsUnit.Pixel))
             using (Brush kuas = new SolidBrush(warna))
@@ -376,6 +377,17 @@ namespace PengingatSholat
                 format.LineAlignment = StringAlignment.Center;
                 format.Alignment = rata;
                 g.DrawString(teks, font, kuas, area, format);
+            }
+        }
+
+        // Teks yang terlalu panjang dikecilkan supaya tidak menabrak sebelahnya
+        private static float UkuranMuat(Graphics g, string teks, string huruf, float ukuran, float lebar)
+        {
+            using (Font font = new Font(huruf, ukuran, GraphicsUnit.Pixel))
+            {
+                float lebarTeks = g.MeasureString(teks, font, PointF.Empty, StringFormat.GenericTypographic).Width;
+
+                return lebarTeks <= lebar ? ukuran : ukuran * lebar / lebarTeks;
             }
         }
 

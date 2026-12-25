@@ -30,7 +30,7 @@ namespace PengingatSholat
             SuspendLayout();
             AutoScaleDimensions = new SizeF(96, 96);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(640, 548);
+            ClientSize = new Size(640, 624);
             Text = "Pengaturan Pengingat Sholat";
             Font = new Font("Segoe UI", 10.5f);
             BackColor = Color.White;
@@ -40,10 +40,11 @@ namespace PengingatSholat
             ShowIcon = false;
             StartPosition = FormStartPosition.Manual;
 
-            BagianSholat(16);
-            BagianSuara(292);
-            BagianTampilan(376);
-            BagianBawah(488);
+            BagianLokasi(16);
+            BagianSholat(92);
+            BagianSuara(368);
+            BagianTampilan(452);
+            BagianBawah(564);
 
             ResumeLayout();
             Segarkan();
@@ -81,6 +82,27 @@ namespace PengingatSholat
             perubahan();
             Segarkan();
             Berubah?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void BagianLokasi(int y)
+        {
+            Judul("Lokasi", y);
+            Label kota = Tulisan("", 32, y + 36, 400, Gelap, ContentAlignment.MiddleLeft);
+            Button ganti = TombolBiasa("Ganti kota", 498, y + 30, 110);
+
+            pengisi.Add(() => kota.Text = pengaturan.Kota.Nama);
+            ganti.Click += (s, e) => GantiKota();
+        }
+
+        private void GantiKota()
+        {
+            using (PilihKotaForm pilihan = new PilihKotaForm(pengaturan.Kota))
+            {
+                if (pilihan.ShowDialog(this) == DialogResult.OK)
+                {
+                    Ubah(() => pengaturan.IdKota = pilihan.Terpilih.Id);
+                }
+            }
         }
 
         private void BagianSholat(int y)

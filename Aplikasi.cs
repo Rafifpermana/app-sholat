@@ -11,12 +11,6 @@ namespace PengingatSholat
 {
     public class Aplikasi : ApplicationContext
     {
-        private const string Kota = "Jakarta";
-        private const string IdKota = "1301";
-        private const double Lintang = -6.2;
-        private const double Bujur = 106.8167;
-        private static readonly TimeSpan Zona = TimeSpan.FromHours(7);
-
         private readonly string berkasPengaturan = Path.Combine(Catatan.Folder, "pengaturan.txt");
         private readonly Pengaturan pengaturan;
         private readonly SumberKemenag sumber = new SumberKemenag();
@@ -32,10 +26,21 @@ namespace PengingatSholat
         private List<JadwalHari> jadwal = new List<JadwalHari>();
         private DateTimeOffset terakhirMuat = DateTimeOffset.MinValue;
         private bool sedangMuat;
+        private Kota kotaJadwal;
         private PengaturanForm jendela;
         private Bentuk bentuk;
         private WaktuSholat sorotan;
         private DateTimeOffset sudahSampai;
+
+        private Kota Kota
+        {
+            get { return pengaturan.Kota; }
+        }
+
+        private TimeSpan Zona
+        {
+            get { return Kota.Zona; }
+        }
 
         public Aplikasi()
         {
@@ -63,6 +68,7 @@ namespace PengingatSholat
         private void Perbarui()
         {
             DateTimeOffset sekarang = DateTimeOffset.Now;
+            GantiJadwalKalauPindahKota();
 
             if (!sedangMuat && Penentu.PerluMuat(sekarang, terakhirMuat, jadwal))
             {
@@ -71,7 +77,7 @@ namespace PengingatSholat
 
             DateTime hariIni = sekarang.ToOffset(Zona).Date;
             List<JadwalHari> lengkap = pengaturan.Terapkan(
-                HitungLokal.Lengkapi(jadwal, hariIni, Lintang, Bujur, Zona)
+                HitungLokal.Lengkapi(jadwal, hariIni, Kota.Lintang, Kota.Bujur, Zona)
             );
             WaktuSholat berikutnya = Penentu.Berikutnya(sekarang, lengkap);
 
@@ -86,7 +92,7 @@ namespace PengingatSholat
                     Berikutnya = berikutnya,
                     Sorotan = sorotan,
                     Sekarang = sekarang,
-                    Kota = Kota,
+                    Kota = Kota.NamaPendek,
                     Berbunyi = pemutar.Berbunyi,
                     SelaluTampil = pengaturan.SelaluTampil,
                     SenyapSampai = senyap ? pengaturan.SenyapSampai : null,
@@ -161,15 +167,30 @@ namespace PengingatSholat
             jedaTutup.Start();
         }
 
+        private void GantiJadwalKalauPindahKota()
+        {
+            if (kotaJadwal != Kota)
+            {
+                kotaJadwal = Kota;
+                jadwal = new List<JadwalHari>();
+                terakhirMuat = DateTimeOffset.MinValue;
+            }
+        }
+
         private async void MuatJadwal(DateTimeOffset sekarang)
         {
             sedangMuat = true;
             terakhirMuat = sekarang;
-            DateTime hariIni = sekarang.ToOffset(Zona).Date;
-            List<JadwalHari> baru = await sumber.AmbilAsync(IdKota, Zona, hariIni);
+            Kota tujuan = Kota;
+            DateTime hariIni = sekarang.ToOffset(tujuan.Zona).Date;
+            List<JadwalHari> baru = await sumber.AmbilAsync(tujuan.Id, tujuan.Zona, hariIni);
             sedangMuat = false;
 
-            if (baru.Count > 0)
+            if (tujuan != Kota)
+            {
+                Perbarui();
+            }
+            else if (baru.Count > 0)
             {
                 jadwal = baru;
                 Perbarui();
@@ -186,7 +207,11 @@ namespace PengingatSholat
         {
             AturBentuk(
                 Bentuk.Adzan,
-                new WaktuSholat { Sholat = Sholat.Maghrib, Waktu = DateTimeOffset.Now }
+                new WaktuSholat
+                {
+                    Sholat = Sholat.Maghrib,
+                    Waktu = DateTimeOffset.Now.ToOffset(Zona),
+                }
             );
             pemutar.Putar(Sholat.Maghrib, pengaturan.Volume);
             Perbarui();

@@ -19,6 +19,12 @@ namespace PengingatSholat
         public bool Ingatkan { get; set; } = true;
         public bool JadwalSaatMulai { get; set; }
         public DateTimeOffset? SenyapSampai { get; set; }
+        public string IdKota { get; set; } = "1301";
+
+        public Kota Kota
+        {
+            get { return DaftarKota.Dari(IdKota); }
+        }
 
         public Dictionary<Sholat, ModeSholat> Mode { get; } = new Dictionary<Sholat, ModeSholat>();
         public Dictionary<Sholat, int> Koreksi { get; } = new Dictionary<Sholat, int>();
@@ -60,6 +66,7 @@ namespace PengingatSholat
         {
             List<string> baris = new List<string>
             {
+                "Kota=" + IdKota,
                 "Volume=" + Volume,
                 "SelaluTampil=" + SelaluTampil,
                 "Ingatkan=" + Ingatkan,
@@ -134,6 +141,9 @@ namespace PengingatSholat
         {
             switch (nama)
             {
+                case "Kota":
+                    IdKota = nilai;
+                    break;
                 case "Volume":
                     Volume = Angka(nilai, 0, 100, Volume);
                     break;
