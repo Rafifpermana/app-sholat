@@ -2,7 +2,7 @@
 
 Aplikasi Windows kecil yang menampilkan waktu sholat berikutnya di atas layar, seperti Dynamic Island, dan memutar adzan saat waktunya tiba. Jadwalnya dari Kemenag RI.
 
-![Empat tampilan: sholat berikutnya, sebentar lagi, adzan, dan jadwal sehari](gambar/pulau.png)
+![Empat tampilan: sholat berikutnya, sebentar lagi, adzan, dan jadwal sehari](assets/island.png)
 
 ## Fitur
 
@@ -20,14 +20,14 @@ Aplikasi Windows kecil yang menampilkan waktu sholat berikutnya di atas layar, s
 - [.NET SDK 10](https://dotnet.microsoft.com/download)
 - [Inno Setup 7](https://jrsoftware.org/isdl.php), hanya untuk membuat installer
 
-## Siapkan suara adzan
+## Suara adzan
 
-Rekaman adzan tidak disertakan di sini. Buat folder `Suara`, lalu isi dengan dua MP3 milikmu sendiri:
+Ada dua MP3, dan boleh diganti dengan rekamanmu sendiri asal namanya sama:
 
-| Nama berkas            | Dipakai untuk                    |
-| ---------------------- | -------------------------------- |
-| `Suara/subuh.mp3`      | Subuh                            |
-| `Suara/azan_biasa.mp3` | Dzuhur, Ashar, Maghrib, dan Isya |
+| Nama berkas                     | Dipakai untuk                    |
+| ------------------------------- | -------------------------------- |
+| `assets/sounds/adhan-subuh.mp3` | Subuh                            |
+| `assets/sounds/adhan.mp3`       | Dzuhur, Ashar, Maghrib, dan Isya |
 
 Tanpa kedua berkas ini aplikasi tetap jalan, tetapi hanya berbunyi pendek. Uji suara akan gagal dan installer tidak bisa dibuat.
 
@@ -42,7 +42,7 @@ Ikonnya muncul di dekat jam. Klik kiri untuk melihat jadwal, klik kanan untuk me
 Untuk menjalankan semua uji (panjang tiap MP3 harus 1 sampai 4,5 menit):
 
 ```bash
-dotnet test PengingatSholat.Tests
+dotnet test tests
 ```
 
 ## Buat installer
@@ -51,7 +51,21 @@ dotnet test PengingatSholat.Tests
 dotnet build -c Release PengingatSholat.csproj
 ```
 
-Buka `installer/PengingatSholat.iss` dengan Inno Setup, lalu tekan **Ctrl+F9**. Hasilnya `installer/Hasil/PengingatSholat-Setup.exe`, dan bisa dipasang tanpa hak administrator.
+Buka `installer/PengingatSholat.iss` dengan Inno Setup, lalu tekan **Ctrl+F9**. Hasilnya `installer/Output/PengingatSholat-Setup.exe`, dan bisa dipasang tanpa hak administrator.
+
+## Susunan folder
+
+| Folder         | Isinya                                                    |
+| -------------- | --------------------------------------------------------- |
+| `src/App`      | Awal aplikasi, ikon di dekat jam, dan catatan             |
+| `src/Schedule` | Jadwal sholat dan aturan kapan adzan muncul               |
+| `src/Location` | Daftar kota dan pencarian lokasi                          |
+| `src/Settings` | Pengaturan, jendelanya, dan jalan saat Windows menyala    |
+| `src/Island`   | Tampilan pulau di atas layar                              |
+| `src/Sound`    | Pemutar adzan                                             |
+| `assets`       | Ikon, daftar kota, gambar, dan suara                      |
+| `tests`        | Semua uji                                                 |
+| `installer`    | Pembuat installer                                         |
 
 ## Data dan privasi
 

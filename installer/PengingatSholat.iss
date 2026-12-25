@@ -12,23 +12,27 @@ DisableProgramGroupPage=yes
 DisableReadyPage=yes
 PrivilegesRequired=lowest
 MinVersion=10.0.18362
-SetupIconFile=..\Ikon.ico
+SetupIconFile=..\assets\app.ico
 UninstallDisplayIcon={app}\PengingatSholat.exe
 UninstallDisplayName=Pengingat Sholat
-OutputDir=Hasil
+OutputDir=Output
 OutputBaseFilename=PengingatSholat-Setup
 SolidCompression=yes
 WizardStyle=modern
 
 [Languages]
-Name: "id"; MessagesFile: "compiler:Default.isl,Indonesia.isl"
+Name: "id"; MessagesFile: "compiler:Default.isl,Indonesian.isl"
 
 [Tasks]
 Name: "otomatis"; Description: "Jalan saat Windows menyala"; Flags: checkedonce
 
+; Folder suara dari versi yang dipasang sebelum namanya menjadi Sounds
+[InstallDelete]
+Type: filesandordirs; Name: "{app}\Suara"
+
 [Files]
 Source: "..\bin\Release\net48\*"; DestDir: "{app}"; Excludes: "*.pdb,*.xml"; Flags: ignoreversion
-Source: "..\Suara\*.mp3"; DestDir: "{app}\Suara"; Flags: ignoreversion
+Source: "..\assets\sounds\*.mp3"; DestDir: "{app}\Sounds"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\Pengingat Sholat"; Filename: "{app}\PengingatSholat.exe"
