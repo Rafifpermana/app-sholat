@@ -1,4 +1,4 @@
-# Pengingat Sholat
+# prayer-reminder-windows
 
 A small Windows app that shows the next prayer time at the top of your screen, in the style of Dynamic Island, and plays the adhan when the time comes. It is made for cities in Indonesia and uses the official Kemenag RI schedule. The app is in English, with Indonesian prayer and city names.
 
