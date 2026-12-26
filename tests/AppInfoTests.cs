@@ -13,12 +13,12 @@ namespace PengingatSholat.Tests
         {
             FileVersionInfo info = FileVersionInfo.GetVersionInfo(Program);
 
-            Assert.Equal("Pengingat Sholat", info.FileDescription);
-            Assert.Equal("1.0.0.0", info.FileVersion);
+            Assert.Equal("Prayer Reminder", info.FileDescription);
+            Assert.Equal("1.0.1.0", info.FileVersion);
         }
 
         [Fact]
-        public void SettingsWindow_UsesAppIcon()
+        public void SettingsWindow_UsesAppNameAndIcon()
         {
             using (
                 SettingsForm window = new SettingsForm(
@@ -28,6 +28,7 @@ namespace PengingatSholat.Tests
             )
             using (Bitmap image = window.Icon.ToBitmap())
             {
+                Assert.Equal("Prayer Reminder Settings", window.Text);
                 Assert.True(window.ShowIcon);
                 Assert.Equal(
                     IslandPainter.ColorOf(Prayer.Isya).ToArgb(),

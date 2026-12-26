@@ -1,12 +1,12 @@
 # prayer-reminder-windows
 
-A small Windows app that shows the next prayer time at the top of your screen, in the style of Dynamic Island, and plays the adhan when the time comes. It is made for cities in Indonesia and uses the official Kemenag RI schedule. The app is in English, with Indonesian prayer and city names.
+Prayer Reminder is a small Windows app that shows the next prayer time at the top of your screen, in the style of Dynamic Island, and plays the adhan when the time comes. It is made for cities in Indonesia and uses the official Kemenag RI schedule. The app is in English, with Indonesian prayer and city names.
 
 ![Four views: next prayer, starting soon, adhan, and the schedule for the day](assets/island.png)
 
 ## Download and install
 
-1. Download `PengingatSholat-Setup.exe` from the [Releases page](../../releases/latest).
+1. Download `PrayerReminder-Setup.exe` from the [Releases page](../../releases/latest).
 2. Open the file. It is not digitally signed, so Windows may show a warning. If you trust the file, choose **More info**, then **Run anyway**.
 3. Leave **Start with Windows** ticked if you want the app to start by itself, then click **Next**.
 
@@ -83,7 +83,7 @@ To make the installer, build the app first:
 dotnet build -c Release PengingatSholat.csproj
 ```
 
-Then open `installer/PengingatSholat.iss` in Inno Setup and press **Ctrl+F9**. The result is `installer/Output/PengingatSholat-Setup.exe`.
+Then open `installer/PengingatSholat.iss` in Inno Setup and press **Ctrl+F9**. The result is `installer/Output/PrayerReminder-Setup.exe`.
 
 ### Folders
 

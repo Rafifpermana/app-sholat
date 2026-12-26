@@ -3,7 +3,7 @@
 
 [Setup]
 AppId=PengingatSholat
-AppName=Pengingat Sholat
+AppName=Prayer Reminder
 AppVersion={#GetVersionNumbersString(Program)}
 AppMutex=PengingatSholat
 DefaultDirName={autopf}\PengingatSholat
@@ -14,9 +14,9 @@ PrivilegesRequired=lowest
 MinVersion=10.0.18362
 SetupIconFile=..\assets\app.ico
 UninstallDisplayIcon={app}\PengingatSholat.exe
-UninstallDisplayName=Pengingat Sholat
+UninstallDisplayName=Prayer Reminder
 OutputDir=Output
-OutputBaseFilename=PengingatSholat-Setup
+OutputBaseFilename=PrayerReminder-Setup
 SolidCompression=yes
 WizardStyle=modern
 
@@ -31,20 +31,21 @@ SelectTasksLabel2=You can change this later in the app's Settings window. Click 
 [Tasks]
 Name: "otomatis"; Description: "Start with Windows"; Flags: checkedonce
 
-; Folder suara dari versi yang dipasang sebelum namanya menjadi Sounds
+; Sisa versi lama: folder suara sebelum namanya menjadi Sounds, dan pintasan sebelum aplikasinya bernama Prayer Reminder
 [InstallDelete]
 Type: filesandordirs; Name: "{app}\Suara"
+Type: files; Name: "{autoprograms}\Pengingat Sholat.lnk"
 
 [Files]
 Source: "..\bin\Release\net48\*"; DestDir: "{app}"; Excludes: "*.pdb,*.xml"; Flags: ignoreversion
 Source: "..\assets\sounds\*.mp3"; DestDir: "{app}\Sounds"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Pengingat Sholat"; Filename: "{app}\PengingatSholat.exe"
+Name: "{autoprograms}\Prayer Reminder"; Filename: "{app}\PengingatSholat.exe"
 
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "PengingatSholat"; ValueData: """{app}\PengingatSholat.exe"""; Tasks: otomatis
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "PengingatSholat"; Flags: uninsdeletevalue
 
 [Run]
-Filename: "{app}\PengingatSholat.exe"; Description: "Open Pengingat Sholat now"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\PengingatSholat.exe"; Description: "Open Prayer Reminder now"; Flags: nowait postinstall skipifsilent

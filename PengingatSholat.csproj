@@ -7,8 +7,8 @@
     <EnableDefaultItems>false</EnableDefaultItems>
     <ApplicationManifest>assets\app.manifest</ApplicationManifest>
     <ApplicationIcon>assets\app.ico</ApplicationIcon>
-    <AssemblyTitle>Pengingat Sholat</AssemblyTitle>
-    <Version>1.0.0</Version>
+    <AssemblyTitle>Prayer Reminder</AssemblyTitle>
+    <Version>1.0.1</Version>
   </PropertyGroup>
 
   <ItemGroup>

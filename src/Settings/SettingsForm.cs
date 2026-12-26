@@ -29,7 +29,7 @@ namespace PengingatSholat
 
             SuspendLayout();
             ClientSize = new Size(640, 624);
-            Text = "Pengingat Sholat Settings";
+            Text = "Prayer Reminder Settings";
             Font = new Font("Segoe UI", 10.5f);
             BackColor = Color.White;
             ForeColor = Dark;
